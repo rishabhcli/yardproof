@@ -126,6 +126,10 @@ try {
     await p.getByText("Recalculate", { exact: true }).click();
     assert.match(await txt(), /Date scenario/);
     assert.equal(await p.locator(".tally strong").last().innerText(), "$960");
+    assert.match(p.url(), /free=2026-12-09/);
+    await p.reload();
+    await p.waitForSelector(".daystrip");
+    assert.equal(await p.locator(".tally strong").last().innerText(), "$960");
     await act("reset");
     assert.equal(await p.locator(".tally strong").last().innerText(), "$480");
     await p.keyboard.press("/");
@@ -148,6 +152,13 @@ try {
     const record = JSON.parse(await fs.readFile(await d.path(), "utf8"));
     assert.equal(record.replay.result.held, 24000);
     assert.equal(record.record.invoice.gate, null);
+    assert.ok(record.replayLink.endsWith(new URL(p.url()).hash));
+    assert.match(record.replayLink, /receipt=1/);
+    await p.locator("#batch").click();
+    await p.locator("#queue").click();
+    await p.reload();
+    await p.waitForSelector(".breakdown");
+    assert.match(await txt(), /Recorded after receipt R-712/);
     await act("resume");
     assert.match(await txt(), /Waiting for pickup/);
     await p.locator("#batch").click();

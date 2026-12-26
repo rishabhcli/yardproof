@@ -1,3 +1,4 @@
+import { encodeReplay, decodeReplay } from "./replay.mjs";
 import { trail } from "./trail.mjs";
 import { verifyBatch } from "./proof.mjs";
 import { decide, report, csv, usd, date, labels, explain, sources, bySource, impact } from "./model.mjs";
@@ -85,26 +86,35 @@ function list() {
 const say = (t) => {
   $("announce").textContent = t;
 };
-function select(x, reset = true) {
+function replayHash() {
+  return encodeReplay(active, { source: selected(), panel, picked, edit, resumed });
+}
+function openReplay() {
+  const state = decodeReplay(items, location.hash || "#YP-704");
+  if (dialog.open) dialog.close();
+  if (state) return select(state.record, state);
+  select(items.find((x) => x.invoice.id === "YP-704"));
+  const warning = document.createElement("p");
+  warning.setAttribute("role", "alert");
+  warning.textContent = "This link was incomplete. Showing the original YP-704 instead.";
+  main.querySelector(".page").prepend(warning);
+}
+function select(x, state) {
   if (!x) return;
   active = x;
   mode = "invoice";
-  panel = 0;
-  edit = {};
-  memory = true;
-  scope = "both";
-  resumed = false;
-  const a = base(x);
-  picked = Math.max(
-    0,
-    a.rows.findIndex((l) => l.held),
-  );
+  panel = state?.panel ?? 0;
+  edit = state?.edit ?? {};
+  memory = state?.source !== "none";
+  scope = memory ? state?.source ?? "both" : "both";
+  resumed = state?.resumed ?? false;
+  const a = view();
+  picked = state?.picked ?? Math.max(0, a.rows.findIndex((l) => l.held));
   $("workspace").className = "";
   list();
   render();
   main.scrollTop = 0;
   main.focus({ preventScroll: true });
-  if (reset) history.replaceState(null, "", "#" + x.invoice.id);
   $("list")
     .querySelector("[aria-current=true]")
     ?.scrollIntoView({ block: "nearest" });
@@ -209,6 +219,8 @@ function render() {
  <div class="summary"><div class="flex"><div><h2>${isEdit ? "Date scenario" : !memory ? "Without shared records" : scope !== "both" ? sources[scope] : resumed ? "Receipt restored" : a.status === "Pending" ? "Waiting for pickup evidence" : a.status === "Matched" ? "All charges match" : `${a.rows.filter((r) => r.why.length).length} of ${a.rows.length} lines flagged`}</h2><p>${reason(a)}</p></div>${btn("memory", "<i></i> Shared memory", "switch", `role="switch" aria-checked="${memory}"`)}</div><div class="note">${memory && scope !== "both" ? `<strong>${sources[scope]}: ${usd(a.held)} to review.</strong> With both: ${usd(added.held)}. Without either: ${usd(removed.held)}.` : delta ? `<strong>${usd(delta)} more to review with memory.</strong> Without it: ${usd(removed.held)} for review.` : `Shared records don’t change the review amount for these dates.`}${local ? ` Local scenario. Original hold: ${usd(original.held)}.` : resumed ? ` Original hold: ${usd(original.held)}.` : ""}</div></div>
  <div class="tabs" role="group" aria-label="Invoice views">${tabs.map((t, n) => btn("panel:" + n, t, "", `aria-pressed="${panel === n}"`)).join("")}</div>${[charges, evidence, trace][panel](a)}<p class="caption">Synthetic invoices · ${local ? "Local scenario" : resumed ? "Recorded Meko receipt" : "Recorded Meko run"} · No payment or dispute is sent.</p></article>`;
   document.title = `${i.id} | Yardproof`;
+  const hash = replayHash();
+  if (location.hash !== hash) history.replaceState(null, "", hash);
 }
 function batch() {
   const s = report(items), effects = impact(items);
@@ -231,7 +243,7 @@ function action(name) {
   let focus = name;
   switch (what) {
     case "queue":
-      if (mode === "report") return select(active);
+      if (mode === "report") return openReplay();
       if (mobile.matches) return action("mobile");
       $("filter").focus();
       return;
@@ -249,7 +261,7 @@ function action(name) {
     case "about":
       return modal(
         "About Yardproof",
-        `<p>Demurrage is a daily charge for leaving a container in a terminal past its free period. Yardproof compares the bill with pickup records, rate sheets and prior matches.</p><p>These 18 invoices and their contracts are fictional. Three software agents used Meko locally to retrieve evidence and reconcile charges. This public copy replays the captured decisions. No account, live connection or personal data is needed.</p><p>The review queue uses original results. Date edits change only your current view. A match is not authorization to pay. No legal advice.</p><p>Shortcuts: / for search, J and K to move between invoices, Escape to close.</p><a href="https://github.com/rishabhcli/yardproof">Source and setup</a>`,
+        `<p>Demurrage is a daily charge for leaving a container in a terminal past its free period. Yardproof compares the bill with pickup records, rate sheets and prior matches.</p><p>These 18 invoices and their contracts are fictional. Three software agents used Meko locally to retrieve evidence and reconcile charges. This public copy replays the captured decisions. No account, live connection or personal data is needed.</p><p>The review queue uses original results. The invoice link keeps your selected day, evidence and any date edits. Copy the address or export the decision to share that view. A match is not authorization to pay. No legal advice.</p><p>Shortcuts: / for search, J and K to move between invoices, Escape to close.</p><a href="https://github.com/rishabhcli/yardproof">Source and setup</a>`,
       );
     case "close":
       dialog.close();
@@ -310,6 +322,7 @@ function action(name) {
           {
             source: "Yardproof synthetic batch",
             record: active,
+            replayLink: location.protocol === "file:" ? replayHash() : location.href,
             replay: { memory, sources: selected(), edit, resumed, result: view() },
           },
           null,
@@ -340,12 +353,8 @@ async function init() {
     return;
   }
   items = data.records;
-  const hash = location.hash.slice(1);
-  select(
-    items.find((x) => x.invoice.id === hash) ||
-      items.find((x) => x.invoice.id === "YP-704"),
-    false,
-  );
+  openReplay();
+  window.addEventListener("hashchange", openReplay);
   $("filter").oninput = list;
   $("status").onchange = list;
   document.addEventListener("click", (e) => {
@@ -365,7 +374,7 @@ async function init() {
     if (e.target.matches("input,select,textarea")) return;
     if (e.key === "/") {
       e.preventDefault();
-      if (mode === "report") select(active);
+      if (mode === "report") openReplay();
       if (mobile.matches) action("mobile");
       $("filter").focus();
       return;
