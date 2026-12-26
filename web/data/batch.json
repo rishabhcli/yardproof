@@ -1,0 +1,3545 @@
+{
+  "generated": "2026-12-26T14:19:28.943Z",
+  "pack": "181e17f2-85c6-4def-98fd-49a2388c80bb",
+  "log": [
+    {
+      "role": "Intake",
+      "conversation": "f5f0f0d76b05de6d0be505a8c3d51366",
+      "message": "ad77907f6347ebc9f9cce1f38d3ab8d5",
+      "time": "2026-12-26T14:19:27.953928Z",
+      "input": "Load the rate sheets and terminal notices.",
+      "output": "Indexed three contracts and stored six dated notices.",
+      "details": {
+        "noticeIds": [
+          "54619715-720f-4366-b410-b9e490e70b80",
+          "69b1d6c2-2ae1-458a-9027-12fdc87404d2",
+          "ae2911b4-e3fe-4888-8a63-de204ae01b26",
+          "9bd274c1-8bc1-4896-944c-071b24c7ace8",
+          "026a4e8a-4102-492e-ac77-dd898919641d",
+          "be6c9bd0-66a6-48af-bc6d-a2786581dbef"
+        ]
+      },
+      "ops": [
+        {
+          "tool": "conversation_create",
+          "ms": 1.61
+        },
+        {
+          "tool": "knowledgebase_upload_file",
+          "ms": 2.05
+        },
+        {
+          "tool": "knowledgebase_upload_file",
+          "ms": 2.24
+        },
+        {
+          "tool": "knowledgebase_upload_file",
+          "ms": 2.06
+        },
+        {
+          "tool": "memory_add",
+          "ms": 11
+        },
+        {
+          "tool": "memory_add",
+          "ms": 5.22
+        },
+        {
+          "tool": "memory_add",
+          "ms": 4.7
+        },
+        {
+          "tool": "memory_add",
+          "ms": 5.21
+        },
+        {
+          "tool": "memory_add",
+          "ms": 4.78
+        },
+        {
+          "tool": "memory_add",
+          "ms": 4.76
+        },
+        {
+          "tool": "conversation_add_message",
+          "ms": 1.26
+        },
+        {
+          "tool": "conversation_get",
+          "ms": 0.91
+        },
+        {
+          "tool": "REST thread readback",
+          "ms": 1.52
+        }
+      ]
+    },
+    {
+      "role": "Audit",
+      "conversation": "2c03ca02bf54b3a3855dfbb58339d89e",
+      "message": "c39e2b3222fa7dd08bd172bb3be6d087",
+      "time": "2026-12-26T14:19:28.941392Z",
+      "input": "Compare the same invoices with and without shared memory.",
+      "output": "7 review amounts changed.",
+      "details": {
+        "hash": "7cd0c0304f08c781e9dd8f5eb838a2c77003f4ae811200aa126e8817e7da85cf"
+      },
+      "ops": [
+        {
+          "tool": "conversation_create",
+          "ms": 0.92
+        },
+        {
+          "tool": "artifact_put",
+          "ms": 0.83
+        },
+        {
+          "tool": "artifact_get",
+          "ms": 0.68
+        },
+        {
+          "tool": "conversation_add_message",
+          "ms": 1.43
+        },
+        {
+          "tool": "conversation_get",
+          "ms": 0.96
+        },
+        {
+          "tool": "REST thread readback",
+          "ms": 0.84
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "invoice": {
+        "id": "YP-701",
+        "container": "YPRU 6200701",
+        "terminal": "Alder",
+        "port": "Oakland",
+        "contract": "AL-42",
+        "lines": [
+          {
+            "date": "2026-12-04",
+            "cents": 24000
+          },
+          {
+            "date": "2026-12-05",
+            "cents": 24000
+          },
+          {
+            "date": "2026-12-06",
+            "cents": 24000
+          }
+        ],
+        "free": "2026-12-03",
+        "gate": "2026-12-06",
+        "issued": "2026-12-08"
+      },
+      "card": {
+        "contract": "AL-42",
+        "terminal": "Alder",
+        "cents": 24000
+      },
+      "facts": [],
+      "trace": [
+        {
+          "role": "Tariff",
+          "conversation": "60ebd00ae1415fe37743da8c7bb68c51",
+          "message": "2cece4de25e09e0fcfc70828f84ce62d",
+          "time": "2026-12-26T14:19:27.981537Z",
+          "input": "AL-42 Alder demurrage USD cents daily rate",
+          "output": "AL-42 allows $240 per day at Alder.",
+          "details": {
+            "checkpoint": "97d4881223723aa2c505b063f9df5a364b255c9634369b677c7166e815882a84",
+            "document": "e46f02c3-5ffb-45fe-bd2a-2d8933a0264a",
+            "match": "hybrid",
+            "rerank": 0.99963,
+            "text": "AL-42 | Alder | USD cents 24000 per day. Example contract for import demurrage in Oakland. Last free day is inclusive. Gate-out day is chargeable. Review dates with verified service interruptions. Never add a second full charge for a previously matched day."
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.89
+            },
+            {
+              "tool": "knowledgebase_search",
+              "ms": 12.63
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 1.36
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.07
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 1.4
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.7
+            }
+          ]
+        },
+        {
+          "role": "Evidence",
+          "conversation": "718ca1b5da93980443c6f9978bc8578f",
+          "message": "dc321c07bbb1a2e8bf4fbdc75f4c9039",
+          "time": "2026-12-26T14:19:28.004746Z",
+          "input": "Look up service notices and previously matched charges for YPRU 6200701.",
+          "output": "0 matching records after checking terminal, date, status and container where applicable.",
+          "details": {
+            "accepted": [],
+            "candidates": 6,
+            "handoff": "9816467a35ec502bc34d26286510bc98c1492f1275a2ec485084c3146e593166",
+            "queries": [
+              "Alder yard pickup gates unavailable on 2026-12-04 2026-12-05 2026-12-06",
+              "Alder container YPRU 6200701 demurrage previously matched invoice"
+            ],
+            "rejected": [
+              "N-14",
+              "N-17",
+              "N-16"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.9
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.84
+            },
+            {
+              "tool": "memory_search",
+              "ms": 7.43
+            },
+            {
+              "tool": "memory_search",
+              "ms": 8.64
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.98
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.09
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 1.03
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.12
+            }
+          ]
+        },
+        {
+          "role": "Reconcile",
+          "conversation": "8dcc0df1895d51b3a42c582c91f56763",
+          "message": "d27879e6043890ff5031033f614920ed",
+          "time": "2026-12-26T14:19:28.026359Z",
+          "input": "Reconcile every line against the tariff and shared records.",
+          "output": "Matched: $0 for review, $720 matched.",
+          "details": {
+            "flags": [],
+            "saved": "8e58f69aa42fcc028dd0f1dc485f9832640abc8fcaceccff0bf62271d5aa6d17",
+            "writes": [
+              "f595c5fe-dae6-4b90-8f65-959c24661b65",
+              "e6fde9f6-70f9-41f0-ba72-25f03edda1d8",
+              "be6bee7c-37a4-43f4-8f80-dfc16b29620c"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 1.14
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 1.26
+            },
+            {
+              "tool": "memory_add",
+              "ms": 5.02
+            },
+            {
+              "tool": "memory_add",
+              "ms": 4.74
+            },
+            {
+              "tool": "memory_add",
+              "ms": 4.99
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.83
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.78
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 1.3
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "invoice": {
+        "id": "YP-702",
+        "container": "YPRU 6200702",
+        "terminal": "Cypress",
+        "port": "Long Beach",
+        "contract": "CY-17",
+        "lines": [
+          {
+            "date": "2026-12-06",
+            "cents": 18500
+          },
+          {
+            "date": "2026-12-07",
+            "cents": 18500
+          },
+          {
+            "date": "2026-12-08",
+            "cents": 18500
+          }
+        ],
+        "free": "2026-12-05",
+        "gate": "2026-12-08",
+        "issued": "2026-12-10"
+      },
+      "card": {
+        "contract": "CY-17",
+        "terminal": "Cypress",
+        "cents": 18500
+      },
+      "facts": [],
+      "trace": [
+        {
+          "role": "Tariff",
+          "conversation": "7663d0dcdc5048237f9d1e44cddd684a",
+          "message": "cfcffe79d287d38c3ffed16643b0fd0b",
+          "time": "2026-12-26T14:19:28.044695Z",
+          "input": "CY-17 Cypress demurrage USD cents daily rate",
+          "output": "CY-17 allows $185 per day at Cypress.",
+          "details": {
+            "checkpoint": "4e3912c67d57dc0e1b32da199c654117c7baeb2d76551110782db11a8c6510ac",
+            "document": "d13ca4e3-9558-4497-b9bb-46713495cb4c",
+            "match": "hybrid",
+            "rerank": 0.99966,
+            "text": "CY-17 | Cypress | USD cents 18500 per day. Example contract for import demurrage in Long Beach. Last free day is inclusive. Gate-out day is chargeable. Review dates with verified service interruptions. Never add a second full charge for a previously matched day."
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.9
+            },
+            {
+              "tool": "knowledgebase_search",
+              "ms": 13.12
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.89
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.88
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 2.3
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 2.98
+            }
+          ]
+        },
+        {
+          "role": "Evidence",
+          "conversation": "a0e7c32098ca26909e6e13a0816d2546",
+          "message": "2d6fa6b4a4274c4e65f418ec1de96b22",
+          "time": "2026-12-26T14:19:28.069618Z",
+          "input": "Look up service notices and previously matched charges for YPRU 6200702.",
+          "output": "0 matching records after checking terminal, date, status and container where applicable.",
+          "details": {
+            "accepted": [],
+            "candidates": 9,
+            "handoff": "f299feeeac8fe1643aba8d65e0d4430282c601b8d94d53ce4931d17b8aefbca0",
+            "queries": [
+              "Cypress yard pickup gates unavailable on 2026-12-06 2026-12-07 2026-12-08",
+              "Cypress container YPRU 6200702 demurrage previously matched invoice"
+            ],
+            "rejected": [
+              "N-16",
+              "N-17",
+              "N-15"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 1.5
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.62
+            },
+            {
+              "tool": "memory_search",
+              "ms": 7.34
+            },
+            {
+              "tool": "memory_search",
+              "ms": 7.75
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 1.36
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.95
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 0.95
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.28
+            }
+          ]
+        },
+        {
+          "role": "Reconcile",
+          "conversation": "909c559027540a4ba9c3f842fdc78cda",
+          "message": "be2fb3e723b8b468129e620dfb718ed5",
+          "time": "2026-12-26T14:19:28.088635Z",
+          "input": "Reconcile every line against the tariff and shared records.",
+          "output": "Matched: $0 for review, $555 matched.",
+          "details": {
+            "flags": [],
+            "saved": "79d7ac1d0aaf0f4a1230be6d9fe1ec11574978827daa573807ced5b7d8595da8",
+            "writes": [
+              "4be9bac7-76d8-46d0-9cf0-8d364e4fb53f",
+              "8c53d742-b71f-43e2-9c0b-1532024e5408",
+              "b90b4574-67a1-4bc8-963c-81eccb7d8021"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 1.03
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.71
+            },
+            {
+              "tool": "memory_add",
+              "ms": 4.64
+            },
+            {
+              "tool": "memory_add",
+              "ms": 4.14
+            },
+            {
+              "tool": "memory_add",
+              "ms": 4.25
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.74
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.85
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 1.17
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.03
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "invoice": {
+        "id": "YP-703",
+        "container": "YPRU 6200703",
+        "terminal": "Birch",
+        "port": "Tacoma",
+        "contract": "BI-09",
+        "lines": [
+          {
+            "date": "2026-12-04",
+            "cents": 31000
+          },
+          {
+            "date": "2026-12-05",
+            "cents": 31000
+          }
+        ],
+        "free": "2026-12-03",
+        "gate": "2026-12-05",
+        "issued": "2026-12-07"
+      },
+      "card": {
+        "contract": "BI-09",
+        "terminal": "Birch",
+        "cents": 31000
+      },
+      "facts": [],
+      "trace": [
+        {
+          "role": "Tariff",
+          "conversation": "b617a524ffebba06b666586516d150ec",
+          "message": "5b75f66239c16c4f5bc2b32606c55fe2",
+          "time": "2026-12-26T14:19:28.108395Z",
+          "input": "BI-09 Birch demurrage USD cents daily rate",
+          "output": "BI-09 allows $310 per day at Birch.",
+          "details": {
+            "checkpoint": "bd859540f988b54cf72fdcb1fc8ec786eb0b6502a680d71e0710d5dcec8bb040",
+            "document": "8b5760ce-f8e5-49e4-b536-c24afbe4fb73",
+            "match": "hybrid",
+            "rerank": 0.99945,
+            "text": "BI-09 | Birch | USD cents 31000 per day. Example contract for import demurrage in Tacoma. Last free day is inclusive. Gate-out day is chargeable. Review dates with verified service interruptions. Never add a second full charge for a previously matched day."
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 3.27
+            },
+            {
+              "tool": "knowledgebase_search",
+              "ms": 12.12
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.98
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.97
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 4.02
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.09
+            }
+          ]
+        },
+        {
+          "role": "Evidence",
+          "conversation": "ea3312a309082195e044e6cbb658e85d",
+          "message": "0e26df8306d0b39eff579ed333a8ca53",
+          "time": "2026-12-26T14:19:28.133156Z",
+          "input": "Look up service notices and previously matched charges for YPRU 6200703.",
+          "output": "0 matching records after checking terminal, date, status and container where applicable.",
+          "details": {
+            "accepted": [],
+            "candidates": 12,
+            "handoff": "15843fdb8fb0922ef9e19d6e289b116a72e8b12b4e4b27373f152045f8577d47",
+            "queries": [
+              "Birch yard pickup gates unavailable on 2026-12-04 2026-12-05",
+              "Birch container YPRU 6200703 demurrage previously matched invoice"
+            ],
+            "rejected": [
+              "N-19",
+              "N-16",
+              "N-14"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.66
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.47
+            },
+            {
+              "tool": "memory_search",
+              "ms": 7.07
+            },
+            {
+              "tool": "memory_search",
+              "ms": 9.32
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 1.01
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.94
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 0.92
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.01
+            }
+          ]
+        },
+        {
+          "role": "Reconcile",
+          "conversation": "69590eb49de0e77fc89be801d1a25852",
+          "message": "b676c90f309c6e8272837efbd6a17778",
+          "time": "2026-12-26T14:19:28.150368Z",
+          "input": "Reconcile every line against the tariff and shared records.",
+          "output": "Matched: $0 for review, $620 matched.",
+          "details": {
+            "flags": [],
+            "saved": "c755654350e5488d143f16186e85c64d9c16dcbb99dd3c4fb7bc68a0269b40fc",
+            "writes": [
+              "549e6c6f-9d93-477f-9005-75bb8f484f9e",
+              "0ff836c4-9778-4f4e-8567-e5c3a5b97b8e"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 2.18
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.95
+            },
+            {
+              "tool": "memory_add",
+              "ms": 5.03
+            },
+            {
+              "tool": "memory_add",
+              "ms": 4.75
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 1.04
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.98
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 1.32
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.97
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "invoice": {
+        "id": "YP-704",
+        "container": "YPRU 6200701",
+        "terminal": "Alder",
+        "port": "Oakland",
+        "contract": "AL-42",
+        "lines": [
+          {
+            "date": "2026-12-06",
+            "cents": 24000
+          },
+          {
+            "date": "2026-12-07",
+            "cents": 24000
+          },
+          {
+            "date": "2026-12-08",
+            "cents": 24000
+          },
+          {
+            "date": "2026-12-09",
+            "cents": 24000
+          },
+          {
+            "date": "2026-12-10",
+            "cents": 24000
+          }
+        ],
+        "free": "2026-12-05",
+        "gate": "2026-12-10",
+        "issued": "2026-12-12"
+      },
+      "card": {
+        "contract": "AL-42",
+        "terminal": "Alder",
+        "cents": 24000
+      },
+      "facts": [
+        {
+          "type": "closure",
+          "id": "N-14",
+          "terminal": "Alder",
+          "date": "2026-12-08",
+          "status": "verified",
+          "source": "Intake",
+          "memory": "54619715-720f-4366-b410-b9e490e70b80",
+          "score": 0.47167
+        },
+        {
+          "type": "prior",
+          "id": "YP-701-2026-12-06",
+          "terminal": "Alder",
+          "date": "2026-12-06",
+          "status": "matched",
+          "invoice": "YP-701",
+          "container": "YPRU 6200701",
+          "source": "Reconcile",
+          "memory": "be6bee7c-37a4-43f4-8f80-dfc16b29620c",
+          "score": 0.44277
+        }
+      ],
+      "trace": [
+        {
+          "role": "Tariff",
+          "conversation": "0e44241c64f31428bada796874ec2e47",
+          "message": "4b4d79632254da49bfc04b699dbf9977",
+          "time": "2026-12-26T14:19:28.167449Z",
+          "input": "AL-42 Alder demurrage USD cents daily rate",
+          "output": "AL-42 allows $240 per day at Alder.",
+          "details": {
+            "checkpoint": "069010c52df2e783f16e98cb364bcd207e4b5d0646f0c8cf435d28e17bb37729",
+            "document": "e46f02c3-5ffb-45fe-bd2a-2d8933a0264a",
+            "match": "hybrid",
+            "rerank": 0.99963,
+            "text": "AL-42 | Alder | USD cents 24000 per day. Example contract for import demurrage in Oakland. Last free day is inclusive. Gate-out day is chargeable. Review dates with verified service interruptions. Never add a second full charge for a previously matched day."
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.65
+            },
+            {
+              "tool": "knowledgebase_search",
+              "ms": 11.85
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.99
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.02
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 2.55
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 2.85
+            }
+          ]
+        },
+        {
+          "role": "Evidence",
+          "conversation": "a824e7a610ce5b14a8ca7bf25f88afce",
+          "message": "5182ea72e579b9d9bead7add6315bb97",
+          "time": "2026-12-26T14:19:28.192925Z",
+          "input": "Look up service notices and previously matched charges for YPRU 6200701.",
+          "output": "2 matching records after checking terminal, date, status and container where applicable.",
+          "details": {
+            "accepted": [
+              "N-14",
+              "YP-701-2026-12-06"
+            ],
+            "candidates": 14,
+            "handoff": "a92a22329f15b61aa9cdeab5089ac8c121abdd9e20057caffd5ca8eab0fb13fd",
+            "queries": [
+              "Alder yard pickup gates unavailable on 2026-12-06 2026-12-07 2026-12-08 2026-12-09 2026-12-10",
+              "Alder container YPRU 6200701 demurrage previously matched invoice"
+            ],
+            "rejected": [
+              "YP-703-2026-12-04",
+              "YP-703-2026-12-05",
+              "YP-702-2026-12-08"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.85
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.71
+            },
+            {
+              "tool": "memory_search",
+              "ms": 8.66
+            },
+            {
+              "tool": "memory_search",
+              "ms": 8.01
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.83
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.83
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 0.71
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1
+            }
+          ]
+        },
+        {
+          "role": "Reconcile",
+          "conversation": "ce1dfa0ba9681f9d0360f53fffca9e8d",
+          "message": "038189fbb74a8ac11f3addf19d082053",
+          "time": "2026-12-26T14:19:28.198303Z",
+          "input": "Reconcile every line against the tariff and shared records.",
+          "output": "Review: $480 for review, $720 matched.",
+          "details": {
+            "flags": [
+              "prior",
+              "closure"
+            ],
+            "saved": "1dc9055ec3f019b4001361b5f6a2d41fa9889472ef5eb9db9c2624d074e88c5b",
+            "writes": []
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.68
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 1.07
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.74
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.84
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 0.65
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.88
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "invoice": {
+        "id": "YP-705",
+        "container": "YPRU 6200705",
+        "terminal": "Cypress",
+        "port": "Long Beach",
+        "contract": "CY-17",
+        "lines": [
+          {
+            "date": "2026-12-09",
+            "cents": 18500
+          },
+          {
+            "date": "2026-12-10",
+            "cents": 18500
+          },
+          {
+            "date": "2026-12-11",
+            "cents": 18500
+          },
+          {
+            "date": "2026-12-12",
+            "cents": 18500
+          }
+        ],
+        "free": "2026-12-08",
+        "gate": "2026-12-12",
+        "issued": "2026-12-14"
+      },
+      "card": {
+        "contract": "CY-17",
+        "terminal": "Cypress",
+        "cents": 18500
+      },
+      "facts": [
+        {
+          "type": "closure",
+          "id": "N-15",
+          "terminal": "Cypress",
+          "date": "2026-12-10",
+          "status": "verified",
+          "source": "Intake",
+          "memory": "69b1d6c2-2ae1-458a-9027-12fdc87404d2",
+          "score": 0.4833
+        }
+      ],
+      "trace": [
+        {
+          "role": "Tariff",
+          "conversation": "dbc0c15f18dc032ba626a7c49476ea43",
+          "message": "2396487712f24a509646dc96ed2e687e",
+          "time": "2026-12-26T14:19:28.214452Z",
+          "input": "CY-17 Cypress demurrage USD cents daily rate",
+          "output": "CY-17 allows $185 per day at Cypress.",
+          "details": {
+            "checkpoint": "b8ff4de243e3bfb14f9c3a248977856f313fc165d36f14ba720700aea4af12c2",
+            "document": "d13ca4e3-9558-4497-b9bb-46713495cb4c",
+            "match": "hybrid",
+            "rerank": 0.99966,
+            "text": "CY-17 | Cypress | USD cents 18500 per day. Example contract for import demurrage in Long Beach. Last free day is inclusive. Gate-out day is chargeable. Review dates with verified service interruptions. Never add a second full charge for a previously matched day."
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 1.02
+            },
+            {
+              "tool": "knowledgebase_search",
+              "ms": 11.7
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.81
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.69
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 2.35
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 3.04
+            }
+          ]
+        },
+        {
+          "role": "Evidence",
+          "conversation": "d194d4f8f42a9801ee1d860aff6b8054",
+          "message": "ec8c5a6f85fbcec9510710ae2de50224",
+          "time": "2026-12-26T14:19:28.242314Z",
+          "input": "Look up service notices and previously matched charges for YPRU 6200705.",
+          "output": "1 matching records after checking terminal, date, status and container where applicable.",
+          "details": {
+            "accepted": [
+              "N-15"
+            ],
+            "candidates": 14,
+            "handoff": "4d83141435809d14b9ab7bb90bfd7b0ddc5c456857c851e50d710f8aae31f5b2",
+            "queries": [
+              "Cypress yard pickup gates unavailable on 2026-12-09 2026-12-10 2026-12-11 2026-12-12",
+              "Cypress container YPRU 6200705 demurrage previously matched invoice"
+            ],
+            "rejected": [
+              "YP-701-2026-12-05",
+              "YP-701-2026-12-06",
+              "YP-701-2026-12-04"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 1.56
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.8
+            },
+            {
+              "tool": "memory_search",
+              "ms": 7.68
+            },
+            {
+              "tool": "memory_search",
+              "ms": 9.81
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 1.4
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.4
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 1.27
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.5
+            }
+          ]
+        },
+        {
+          "role": "Reconcile",
+          "conversation": "8e2c4a8c0bd3db81fecede8b861726cd",
+          "message": "ec94ed0f852a2eb4dcebfb219e5145df",
+          "time": "2026-12-26T14:19:28.250063Z",
+          "input": "Reconcile every line against the tariff and shared records.",
+          "output": "Review: $185 for review, $555 matched.",
+          "details": {
+            "flags": [
+              "closure"
+            ],
+            "saved": "c51eb68537bd0a6224e488b00331b8d73f42e7fa9aa2688af69d88bd0e815bcc",
+            "writes": []
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 1.39
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.8
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 1.24
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.03
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 0.92
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.85
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "invoice": {
+        "id": "YP-706",
+        "container": "YPRU 6200706",
+        "terminal": "Alder",
+        "port": "Oakland",
+        "contract": "AL-42",
+        "lines": [
+          {
+            "date": "2026-12-10",
+            "cents": 24000
+          },
+          {
+            "date": "2026-12-11",
+            "cents": 24000
+          },
+          {
+            "date": "2026-12-12",
+            "cents": 24000
+          }
+        ],
+        "free": "2026-12-09",
+        "gate": "2026-12-12",
+        "issued": "2026-12-14"
+      },
+      "card": {
+        "contract": "AL-42",
+        "terminal": "Alder",
+        "cents": 24000
+      },
+      "facts": [],
+      "trace": [
+        {
+          "role": "Tariff",
+          "conversation": "46d6efe67ef0f71bfd6bcd0dd3356a0b",
+          "message": "da916a829e583d6171fb47e3c57f581f",
+          "time": "2026-12-26T14:19:28.268559Z",
+          "input": "AL-42 Alder demurrage USD cents daily rate",
+          "output": "AL-42 allows $240 per day at Alder.",
+          "details": {
+            "checkpoint": "ff99976d4f07da63cc34c39b876e97b8a74b9978976fd6606da3610e2cc8bd6b",
+            "document": "e46f02c3-5ffb-45fe-bd2a-2d8933a0264a",
+            "match": "hybrid",
+            "rerank": 0.99963,
+            "text": "AL-42 | Alder | USD cents 24000 per day. Example contract for import demurrage in Oakland. Last free day is inclusive. Gate-out day is chargeable. Review dates with verified service interruptions. Never add a second full charge for a previously matched day."
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 1.13
+            },
+            {
+              "tool": "knowledgebase_search",
+              "ms": 13.18
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 1.15
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.11
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 3.37
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.09
+            }
+          ]
+        },
+        {
+          "role": "Evidence",
+          "conversation": "1b1743cb65be1c7f883b4585c37eff16",
+          "message": "4233c9268113a704372866e393aa43c4",
+          "time": "2026-12-26T14:19:28.290959Z",
+          "input": "Look up service notices and previously matched charges for YPRU 6200706.",
+          "output": "0 matching records after checking terminal, date, status and container where applicable.",
+          "details": {
+            "accepted": [],
+            "candidates": 14,
+            "handoff": "71641136a4ac8b99b13fa0ed313a8d354f590287e1be9d3711c92a896208ef32",
+            "queries": [
+              "Alder yard pickup gates unavailable on 2026-12-10 2026-12-11 2026-12-12",
+              "Alder container YPRU 6200706 demurrage previously matched invoice"
+            ],
+            "rejected": [
+              "YP-703-2026-12-04",
+              "YP-703-2026-12-05",
+              "YP-702-2026-12-08"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.84
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.99
+            },
+            {
+              "tool": "memory_search",
+              "ms": 6.38
+            },
+            {
+              "tool": "memory_search",
+              "ms": 7.65
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.96
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.02
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 1.15
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.06
+            }
+          ]
+        },
+        {
+          "role": "Reconcile",
+          "conversation": "3850091be213626e204bcfcf9de2d319",
+          "message": "83664e3c36f02f1baced0f14a81a654c",
+          "time": "2026-12-26T14:19:28.310603Z",
+          "input": "Reconcile every line against the tariff and shared records.",
+          "output": "Matched: $0 for review, $720 matched.",
+          "details": {
+            "flags": [],
+            "saved": "b328a5f02135b8a157a65d8714a85fc1a8c3ea6dd32c7400e5422fa8f7c8ef42",
+            "writes": [
+              "adbbd219-45c5-4095-8f01-21f5cb27ad79",
+              "ae712fa8-9016-4b15-bb0a-d6f9cf553d49",
+              "1b36739f-9ac1-4ae7-9c25-a6e8695f9449"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.83
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 1.11
+            },
+            {
+              "tool": "memory_add",
+              "ms": 4.58
+            },
+            {
+              "tool": "memory_add",
+              "ms": 4.71
+            },
+            {
+              "tool": "memory_add",
+              "ms": 4.34
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.72
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.82
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 1.36
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "invoice": {
+        "id": "YP-707",
+        "container": "YPRU 6200707",
+        "terminal": "Birch",
+        "port": "Tacoma",
+        "contract": "BI-09",
+        "lines": [
+          {
+            "date": "2026-12-11",
+            "cents": 31000
+          },
+          {
+            "date": "2026-12-12",
+            "cents": 31000
+          },
+          {
+            "date": "2026-12-13",
+            "cents": 31000
+          },
+          {
+            "date": "2026-12-14",
+            "cents": 31000
+          },
+          {
+            "date": "2026-12-14",
+            "cents": 31000
+          }
+        ],
+        "free": "2026-12-10",
+        "gate": "2026-12-14",
+        "issued": "2026-12-16"
+      },
+      "card": {
+        "contract": "BI-09",
+        "terminal": "Birch",
+        "cents": 31000
+      },
+      "facts": [
+        {
+          "type": "closure",
+          "id": "N-16",
+          "terminal": "Birch",
+          "date": "2026-12-12",
+          "status": "verified",
+          "source": "Intake",
+          "memory": "ae2911b4-e3fe-4888-8a63-de204ae01b26",
+          "score": 0.47278
+        }
+      ],
+      "trace": [
+        {
+          "role": "Tariff",
+          "conversation": "19b028616db0ea2e4e93235d660c200a",
+          "message": "de68acfa562f8151be78e5e3bc041f2c",
+          "time": "2026-12-26T14:19:28.328191Z",
+          "input": "BI-09 Birch demurrage USD cents daily rate",
+          "output": "BI-09 allows $310 per day at Birch.",
+          "details": {
+            "checkpoint": "f94d1c62a1d9ca0b15a3f2739d87e16f6fd738dc33bdec4b6191e32203426972",
+            "document": "8b5760ce-f8e5-49e4-b536-c24afbe4fb73",
+            "match": "hybrid",
+            "rerank": 0.99945,
+            "text": "BI-09 | Birch | USD cents 31000 per day. Example contract for import demurrage in Tacoma. Last free day is inclusive. Gate-out day is chargeable. Review dates with verified service interruptions. Never add a second full charge for a previously matched day."
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.76
+            },
+            {
+              "tool": "knowledgebase_search",
+              "ms": 12.26
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.83
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.15
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 5.47
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.8
+            }
+          ]
+        },
+        {
+          "role": "Evidence",
+          "conversation": "f8459bdeda54d28b20a15a92d6946f89",
+          "message": "4323a81a817e30e0462ad67eade95d9d",
+          "time": "2026-12-26T14:19:28.354895Z",
+          "input": "Look up service notices and previously matched charges for YPRU 6200707.",
+          "output": "1 matching records after checking terminal, date, status and container where applicable.",
+          "details": {
+            "accepted": [
+              "N-16"
+            ],
+            "candidates": 17,
+            "handoff": "176b0f857704964b66cfb323d63930f4ce860a80f099533dedf37070fa4c53c4",
+            "queries": [
+              "Birch yard pickup gates unavailable on 2026-12-11 2026-12-12 2026-12-13 2026-12-14 2026-12-14",
+              "Birch container YPRU 6200707 demurrage previously matched invoice"
+            ],
+            "rejected": [
+              "YP-701-2026-12-05",
+              "YP-701-2026-12-06",
+              "YP-706-2026-12-12"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.8
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.66
+            },
+            {
+              "tool": "memory_search",
+              "ms": 8.11
+            },
+            {
+              "tool": "memory_search",
+              "ms": 8.89
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.92
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.89
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 1.33
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.04
+            }
+          ]
+        },
+        {
+          "role": "Reconcile",
+          "conversation": "9e7aa24edac89646904f2f3eb7f0ed1d",
+          "message": "f237967291521ece7888f1012069e140",
+          "time": "2026-12-26T14:19:28.360818Z",
+          "input": "Reconcile every line against the tariff and shared records.",
+          "output": "Review: $620 for review, $930 matched.",
+          "details": {
+            "flags": [
+              "closure",
+              "repeat"
+            ],
+            "saved": "93b879a5262a2ed8b729ca1448987c926d01eb61f2be401a0917f1c6e4a517fe",
+            "writes": []
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 1.12
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.65
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.7
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.99
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 0.76
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.81
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "invoice": {
+        "id": "YP-708",
+        "container": "YPRU 6200708",
+        "terminal": "Cypress",
+        "port": "Long Beach",
+        "contract": "CY-17",
+        "lines": [
+          {
+            "date": "2026-12-13",
+            "cents": 18500
+          },
+          {
+            "date": "2026-12-14",
+            "cents": 18500
+          },
+          {
+            "date": "2026-12-15",
+            "cents": 18500
+          }
+        ],
+        "free": "2026-12-13",
+        "gate": "2026-12-15",
+        "issued": "2026-12-17"
+      },
+      "card": {
+        "contract": "CY-17",
+        "terminal": "Cypress",
+        "cents": 18500
+      },
+      "facts": [],
+      "trace": [
+        {
+          "role": "Tariff",
+          "conversation": "69d2b3aaad2e1fcb76f1bc6fa19f3dd7",
+          "message": "ba49bd72878888e438ed704eeaac8839",
+          "time": "2026-12-26T14:19:28.377859Z",
+          "input": "CY-17 Cypress demurrage USD cents daily rate",
+          "output": "CY-17 allows $185 per day at Cypress.",
+          "details": {
+            "checkpoint": "0a232678be2753c8095228b5ef0ba38e78eafbb4b2a7724b9a350a694324d090",
+            "document": "d13ca4e3-9558-4497-b9bb-46713495cb4c",
+            "match": "hybrid",
+            "rerank": 0.99966,
+            "text": "CY-17 | Cypress | USD cents 18500 per day. Example contract for import demurrage in Long Beach. Last free day is inclusive. Gate-out day is chargeable. Review dates with verified service interruptions. Never add a second full charge for a previously matched day."
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 1.18
+            },
+            {
+              "tool": "knowledgebase_search",
+              "ms": 12.14
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.81
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.95
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 2.42
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.47
+            }
+          ]
+        },
+        {
+          "role": "Evidence",
+          "conversation": "ffd4fcfb8afcc10591fe1cd19d4be938",
+          "message": "abed9bec9f2eb47b7e58e79374d6b97b",
+          "time": "2026-12-26T14:19:28.401128Z",
+          "input": "Look up service notices and previously matched charges for YPRU 6200708.",
+          "output": "0 matching records after checking terminal, date, status and container where applicable.",
+          "details": {
+            "accepted": [],
+            "candidates": 17,
+            "handoff": "cb09421bda873d43dbc2327e412c67de1214348e667d9f500ee864d7d53d0950",
+            "queries": [
+              "Cypress yard pickup gates unavailable on 2026-12-13 2026-12-14 2026-12-15",
+              "Cypress container YPRU 6200708 demurrage previously matched invoice"
+            ],
+            "rejected": [
+              "YP-701-2026-12-05",
+              "YP-701-2026-12-06",
+              "YP-701-2026-12-04"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.75
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 1.04
+            },
+            {
+              "tool": "memory_search",
+              "ms": 7.37
+            },
+            {
+              "tool": "memory_search",
+              "ms": 8.21
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 1.01
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.8
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 0.62
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.84
+            }
+          ]
+        },
+        {
+          "role": "Reconcile",
+          "conversation": "a821d8988a83b7a8f857aa8dd34047d0",
+          "message": "74739a3a0c52b380922cfe0a3b685ff3",
+          "time": "2026-12-26T14:19:28.40794Z",
+          "input": "Reconcile every line against the tariff and shared records.",
+          "output": "Review: $185 for review, $370 matched.",
+          "details": {
+            "flags": [
+              "free"
+            ],
+            "saved": "92bcec5cda2efa4ff0c23bd0a2a26441d0d342515cf92915ab808137957d6e21",
+            "writes": []
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.87
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 2.43
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.77
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.41
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 0.89
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "invoice": {
+        "id": "YP-709",
+        "container": "YPRU 6200709",
+        "terminal": "Alder",
+        "port": "Oakland",
+        "contract": "AL-42",
+        "lines": [
+          {
+            "date": "2026-12-13",
+            "cents": 24000
+          },
+          {
+            "date": "2026-12-14",
+            "cents": 24000
+          },
+          {
+            "date": "2026-12-15",
+            "cents": 24000
+          }
+        ],
+        "free": "2026-12-12",
+        "gate": "2026-12-14",
+        "issued": "2026-12-17"
+      },
+      "card": {
+        "contract": "AL-42",
+        "terminal": "Alder",
+        "cents": 24000
+      },
+      "facts": [],
+      "trace": [
+        {
+          "role": "Tariff",
+          "conversation": "36099a3c89a073a92f57d6f8c0605ed7",
+          "message": "d10e6fc28e706c18cb8511e0633bfcbe",
+          "time": "2026-12-26T14:19:28.424459Z",
+          "input": "AL-42 Alder demurrage USD cents daily rate",
+          "output": "AL-42 allows $240 per day at Alder.",
+          "details": {
+            "checkpoint": "c0f71a933924947225b63eb128d8d402c9f93ff6a7451abef94040a94d86796a",
+            "document": "e46f02c3-5ffb-45fe-bd2a-2d8933a0264a",
+            "match": "hybrid",
+            "rerank": 0.99963,
+            "text": "AL-42 | Alder | USD cents 24000 per day. Example contract for import demurrage in Oakland. Last free day is inclusive. Gate-out day is chargeable. Review dates with verified service interruptions. Never add a second full charge for a previously matched day."
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.67
+            },
+            {
+              "tool": "knowledgebase_search",
+              "ms": 11.6
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 1.09
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.12
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 4.07
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.26
+            }
+          ]
+        },
+        {
+          "role": "Evidence",
+          "conversation": "ede7a6383e9cefc47c20dba07a01f500",
+          "message": "3bbe6950d5ee5089a5c643cd5be2d32a",
+          "time": "2026-12-26T14:19:28.449223Z",
+          "input": "Look up service notices and previously matched charges for YPRU 6200709.",
+          "output": "0 matching records after checking terminal, date, status and container where applicable.",
+          "details": {
+            "accepted": [],
+            "candidates": 17,
+            "handoff": "e7ec647a7ce477ececde4c426e322f7b344179d115173c41409e7f4a712cf60e",
+            "queries": [
+              "Alder yard pickup gates unavailable on 2026-12-13 2026-12-14 2026-12-15",
+              "Alder container YPRU 6200709 demurrage previously matched invoice"
+            ],
+            "rejected": [
+              "YP-701-2026-12-05",
+              "YP-701-2026-12-06",
+              "YP-701-2026-12-04"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.63
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.64
+            },
+            {
+              "tool": "memory_search",
+              "ms": 7.31
+            },
+            {
+              "tool": "memory_search",
+              "ms": 8.84
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.92
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.95
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 1.04
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.84
+            }
+          ]
+        },
+        {
+          "role": "Reconcile",
+          "conversation": "4861281c747f515982098d777ba6cae3",
+          "message": "2135c2a2b407fc116fe346ffbb2fd4d8",
+          "time": "2026-12-26T14:19:28.455104Z",
+          "input": "Reconcile every line against the tariff and shared records.",
+          "output": "Review: $240 for review, $480 matched.",
+          "details": {
+            "flags": [
+              "gate"
+            ],
+            "saved": "73a1752f9a42db9e5faa8ba4a4a3ff03e85d7c21ad85bed1a760fae4607f8710",
+            "writes": []
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 1.14
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.84
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.82
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.42
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 0.93
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.96
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "invoice": {
+        "id": "YP-710",
+        "container": "YPRU 6200710",
+        "terminal": "Cypress",
+        "port": "Long Beach",
+        "contract": "CY-17",
+        "lines": [
+          {
+            "date": "2026-12-15",
+            "cents": 21000
+          },
+          {
+            "date": "2026-12-16",
+            "cents": 21000
+          },
+          {
+            "date": "2026-12-17",
+            "cents": 21000
+          }
+        ],
+        "free": "2026-12-14",
+        "gate": "2026-12-17",
+        "issued": "2026-12-19"
+      },
+      "card": {
+        "contract": "CY-17",
+        "terminal": "Cypress",
+        "cents": 18500
+      },
+      "facts": [],
+      "trace": [
+        {
+          "role": "Tariff",
+          "conversation": "3e7b7795a374c457cfaece6064ef4b55",
+          "message": "e032399999e92895b7cb37e38488d6a3",
+          "time": "2026-12-26T14:19:28.475204Z",
+          "input": "CY-17 Cypress demurrage USD cents daily rate",
+          "output": "CY-17 allows $185 per day at Cypress.",
+          "details": {
+            "checkpoint": "b5583d05f700109f5d3fded995888465dde659141fba86b0cef9e9a07955d1ef",
+            "document": "d13ca4e3-9558-4497-b9bb-46713495cb4c",
+            "match": "hybrid",
+            "rerank": 0.99966,
+            "text": "CY-17 | Cypress | USD cents 18500 per day. Example contract for import demurrage in Long Beach. Last free day is inclusive. Gate-out day is chargeable. Review dates with verified service interruptions. Never add a second full charge for a previously matched day."
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.81
+            },
+            {
+              "tool": "knowledgebase_search",
+              "ms": 14.54
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 1.16
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.96
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 3.65
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.25
+            }
+          ]
+        },
+        {
+          "role": "Evidence",
+          "conversation": "a51107dcbae5115adc730c84ea1a24d4",
+          "message": "26ef97f99eb4c700de4ef13ac70ce65d",
+          "time": "2026-12-26T14:19:28.500126Z",
+          "input": "Look up service notices and previously matched charges for YPRU 6200710.",
+          "output": "0 matching records after checking terminal, date, status and container where applicable.",
+          "details": {
+            "accepted": [],
+            "candidates": 17,
+            "handoff": "f8f79f1688828d6f2bfeb361c998cc85f70d358aef8979e2e9cbbad52d1e0d58",
+            "queries": [
+              "Cypress yard pickup gates unavailable on 2026-12-15 2026-12-16 2026-12-17",
+              "Cypress container YPRU 6200710 demurrage previously matched invoice"
+            ],
+            "rejected": [
+              "YP-701-2026-12-05",
+              "YP-701-2026-12-06",
+              "YP-701-2026-12-04"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.91
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.96
+            },
+            {
+              "tool": "memory_search",
+              "ms": 7.35
+            },
+            {
+              "tool": "memory_search",
+              "ms": 8.29
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 1.39
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.15
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 1.3
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.09
+            }
+          ]
+        },
+        {
+          "role": "Reconcile",
+          "conversation": "88de701f1793a5b88a5ec8fad14cd865",
+          "message": "6d193ab49bb9832f682f39867ed338eb",
+          "time": "2026-12-26T14:19:28.506972Z",
+          "input": "Reconcile every line against the tariff and shared records.",
+          "output": "Review: $75 for review, $555 matched.",
+          "details": {
+            "flags": [
+              "rate"
+            ],
+            "saved": "ee4ca020af81c634ad53fa0dd803ae61a436f8eb4442ac9e4301cdf153575bca",
+            "writes": []
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 1.11
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.99
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.79
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.4
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 1.13
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.87
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "invoice": {
+        "id": "YP-711",
+        "container": "YPRU 6200711",
+        "terminal": "Birch",
+        "port": "Tacoma",
+        "contract": "BI-09",
+        "lines": [
+          {
+            "date": "2026-11-01",
+            "cents": 31000
+          },
+          {
+            "date": "2026-11-02",
+            "cents": 31000
+          }
+        ],
+        "free": "2026-10-31",
+        "gate": "2026-11-02",
+        "issued": "2026-12-03"
+      },
+      "card": {
+        "contract": "BI-09",
+        "terminal": "Birch",
+        "cents": 31000
+      },
+      "facts": [],
+      "trace": [
+        {
+          "role": "Tariff",
+          "conversation": "d6aac2d3a61931a8d735c6bed5813bdf",
+          "message": "c585dd4f09fe15aef91e6cfdd1ccb99c",
+          "time": "2026-12-26T14:19:28.524399Z",
+          "input": "BI-09 Birch demurrage USD cents daily rate",
+          "output": "BI-09 allows $310 per day at Birch.",
+          "details": {
+            "checkpoint": "6e90f6733ea56d1b84b3408c22a294936c3334a62f9f8680566782ad2b15404b",
+            "document": "8b5760ce-f8e5-49e4-b536-c24afbe4fb73",
+            "match": "hybrid",
+            "rerank": 0.99945,
+            "text": "BI-09 | Birch | USD cents 31000 per day. Example contract for import demurrage in Tacoma. Last free day is inclusive. Gate-out day is chargeable. Review dates with verified service interruptions. Never add a second full charge for a previously matched day."
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.75
+            },
+            {
+              "tool": "knowledgebase_search",
+              "ms": 12.17
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.94
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.29
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 5.12
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.97
+            }
+          ]
+        },
+        {
+          "role": "Evidence",
+          "conversation": "57a92a9909fe641768cd808ddb4deef2",
+          "message": "1448a585393d1689ed86d1b21a40810f",
+          "time": "2026-12-26T14:19:28.549399Z",
+          "input": "Look up service notices and previously matched charges for YPRU 6200711.",
+          "output": "0 matching records after checking terminal, date, status and container where applicable.",
+          "details": {
+            "accepted": [],
+            "candidates": 17,
+            "handoff": "55d9c7d53af472310210d779715dadf118473a21094dc031539f0b66089ad833",
+            "queries": [
+              "Birch yard pickup gates unavailable on 2026-11-01 2026-11-02",
+              "Birch container YPRU 6200711 demurrage previously matched invoice"
+            ],
+            "rejected": [
+              "YP-701-2026-12-05",
+              "YP-701-2026-12-06",
+              "YP-706-2026-12-12"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.62
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.62
+            },
+            {
+              "tool": "memory_search",
+              "ms": 7.46
+            },
+            {
+              "tool": "memory_search",
+              "ms": 8.07
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.92
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.99
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 0.95
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.83
+            }
+          ]
+        },
+        {
+          "role": "Reconcile",
+          "conversation": "e2839c8af9dc141cc048b1be8814a9e5",
+          "message": "605abea433ce29f2e1d4f98cdb2316ee",
+          "time": "2026-12-26T14:19:28.55486Z",
+          "input": "Reconcile every line against the tariff and shared records.",
+          "output": "Review: $620 for review, $0 matched.",
+          "details": {
+            "flags": [
+              "late"
+            ],
+            "saved": "caac369240a646824fe6478e8b1232e85ecdd49396f34ddb15d74835935152e8",
+            "writes": []
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.7
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.62
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 1.21
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.83
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 0.83
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.77
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "invoice": {
+        "id": "YP-712",
+        "container": "YPRU 6200712",
+        "terminal": "Alder",
+        "port": "Oakland",
+        "contract": "AL-42",
+        "lines": [
+          {
+            "date": "2026-12-07",
+            "cents": 24000
+          },
+          {
+            "date": "2026-12-08",
+            "cents": 24000
+          },
+          {
+            "date": "2026-12-09",
+            "cents": 24000
+          }
+        ],
+        "free": "2026-12-06",
+        "gate": null,
+        "issued": "2026-12-11"
+      },
+      "card": {
+        "contract": "AL-42",
+        "terminal": "Alder",
+        "cents": 24000
+      },
+      "facts": [
+        {
+          "type": "closure",
+          "id": "N-14",
+          "terminal": "Alder",
+          "date": "2026-12-08",
+          "status": "verified",
+          "source": "Intake",
+          "memory": "54619715-720f-4366-b410-b9e490e70b80",
+          "score": 0.48505
+        }
+      ],
+      "trace": [
+        {
+          "role": "Tariff",
+          "conversation": "6750b63378843c6e8a026f1f05ac29b6",
+          "message": "01a249434ba59e8da21cc82cd2c889dc",
+          "time": "2026-12-26T14:19:28.573424Z",
+          "input": "AL-42 Alder demurrage USD cents daily rate",
+          "output": "AL-42 allows $240 per day at Alder.",
+          "details": {
+            "checkpoint": "b6be69a26aa6a2785330d732a14b9d4be054879723a546ef423f85b7bc0feaaa",
+            "document": "e46f02c3-5ffb-45fe-bd2a-2d8933a0264a",
+            "match": "hybrid",
+            "rerank": 0.99963,
+            "text": "AL-42 | Alder | USD cents 24000 per day. Example contract for import demurrage in Oakland. Last free day is inclusive. Gate-out day is chargeable. Review dates with verified service interruptions. Never add a second full charge for a previously matched day."
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.91
+            },
+            {
+              "tool": "knowledgebase_search",
+              "ms": 14.08
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.97
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.09
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 5.38
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.73
+            }
+          ]
+        },
+        {
+          "role": "Evidence",
+          "conversation": "a0ac8d4337daec27594e542f581cb763",
+          "message": "d9f8db53bd894fc2a7719f5ee46e9747",
+          "time": "2026-12-26T14:19:28.600539Z",
+          "input": "Look up service notices and previously matched charges for YPRU 6200712.",
+          "output": "1 matching records after checking terminal, date, status and container where applicable.",
+          "details": {
+            "accepted": [
+              "N-14"
+            ],
+            "candidates": 17,
+            "handoff": "8bab1cc972531222cc197a1bcd4ddc196e602edeb3229595d7b4973b792dc255",
+            "queries": [
+              "Alder yard pickup gates unavailable on 2026-12-07 2026-12-08 2026-12-09",
+              "Alder container YPRU 6200712 demurrage previously matched invoice"
+            ],
+            "rejected": [
+              "YP-701-2026-12-05",
+              "YP-701-2026-12-06",
+              "YP-706-2026-12-12"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.93
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.87
+            },
+            {
+              "tool": "memory_search",
+              "ms": 7.79
+            },
+            {
+              "tool": "memory_search",
+              "ms": 8.88
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 1.06
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.17
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 1.06
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.02
+            }
+          ]
+        },
+        {
+          "role": "Reconcile",
+          "conversation": "20b91950704ac012217e3fd72f381915",
+          "message": "a4611ad195f5475a48ec9fb0477cf873",
+          "time": "2026-12-26T14:19:28.60771Z",
+          "input": "Reconcile every line against the tariff and shared records.",
+          "output": "Pending: $720 for review, $0 matched.",
+          "details": {
+            "flags": [
+              "receipt",
+              "closure"
+            ],
+            "saved": "a4eff458ef7d2d732a89a0dabb28699aa2628f83324419189fbcc86361d75c75",
+            "writes": []
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 2.54
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.78
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.67
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.88
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 0.84
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.7
+            }
+          ]
+        }
+      ],
+      "resume": {
+        "receipt": "2026-12-09",
+        "trace": [
+          {
+            "role": "Resume",
+            "conversation": "1dc18bf37586704c681c18e41d38ff11",
+            "message": "175cf37d73721bf059c19cff7b450ae9",
+            "time": "2026-12-26T14:19:28.614504Z",
+            "input": "Load the paused review and apply receipt R-712 dated 2026-12-09.",
+            "output": "$240 still needs review. The original decision is unchanged.",
+            "details": {
+              "next": "67f0ef29e57a037697e846c8449b68fe919c89e35d2e533b8ff6c84d2d6a08b6",
+              "saved": "a4eff458ef7d2d732a89a0dabb28699aa2628f83324419189fbcc86361d75c75"
+            },
+            "ops": [
+              {
+                "tool": "conversation_create",
+                "ms": 0.73
+              },
+              {
+                "tool": "artifact_get",
+                "ms": 1.62
+              },
+              {
+                "tool": "artifact_put",
+                "ms": 1.64
+              },
+              {
+                "tool": "conversation_add_message",
+                "ms": 1.42
+              },
+              {
+                "tool": "conversation_get",
+                "ms": 1.55
+              },
+              {
+                "tool": "REST thread readback",
+                "ms": 1.01
+              }
+            ]
+          }
+        ],
+        "result": {
+          "rows": [
+            {
+              "date": "2026-12-07",
+              "cents": 24000,
+              "why": [],
+              "evidence": [],
+              "held": 0,
+              "matched": 24000
+            },
+            {
+              "date": "2026-12-08",
+              "cents": 24000,
+              "why": [
+                "closure"
+              ],
+              "evidence": [
+                {
+                  "type": "closure",
+                  "id": "N-14",
+                  "terminal": "Alder",
+                  "date": "2026-12-08",
+                  "status": "verified",
+                  "source": "Intake",
+                  "memory": "54619715-720f-4366-b410-b9e490e70b80",
+                  "score": 0.48505
+                }
+              ],
+              "held": 24000,
+              "matched": 0
+            },
+            {
+              "date": "2026-12-09",
+              "cents": 24000,
+              "why": [],
+              "evidence": [],
+              "held": 0,
+              "matched": 24000
+            }
+          ],
+          "billed": 72000,
+          "held": 24000,
+          "matched": 48000,
+          "lag": 2,
+          "free": "2026-12-06",
+          "gate": "2026-12-09",
+          "issues": [
+            "closure"
+          ],
+          "status": "Review"
+        }
+      }
+    },
+    {
+      "invoice": {
+        "id": "YP-713",
+        "container": "YPRU 6200702",
+        "terminal": "Cypress",
+        "port": "Long Beach",
+        "contract": "CY-17",
+        "lines": [
+          {
+            "date": "2026-12-07",
+            "cents": 18500
+          },
+          {
+            "date": "2026-12-08",
+            "cents": 18500
+          }
+        ],
+        "free": "2026-12-06",
+        "gate": "2026-12-08",
+        "issued": "2026-12-10"
+      },
+      "card": {
+        "contract": "CY-17",
+        "terminal": "Cypress",
+        "cents": 18500
+      },
+      "facts": [
+        {
+          "type": "prior",
+          "id": "YP-702-2026-12-07",
+          "terminal": "Cypress",
+          "date": "2026-12-07",
+          "status": "matched",
+          "invoice": "YP-702",
+          "container": "YPRU 6200702",
+          "source": "Reconcile",
+          "memory": "8c53d742-b71f-43e2-9c0b-1532024e5408",
+          "score": 0.44687
+        },
+        {
+          "type": "prior",
+          "id": "YP-702-2026-12-08",
+          "terminal": "Cypress",
+          "date": "2026-12-08",
+          "status": "matched",
+          "invoice": "YP-702",
+          "container": "YPRU 6200702",
+          "source": "Reconcile",
+          "memory": "b90b4574-67a1-4bc8-963c-81eccb7d8021",
+          "score": 0.4499
+        }
+      ],
+      "trace": [
+        {
+          "role": "Tariff",
+          "conversation": "6e0293009de6f044b667787d0cb4726a",
+          "message": "4bc976e4dfcf0a3e1dc9c231460e78cc",
+          "time": "2026-12-26T14:19:28.634366Z",
+          "input": "CY-17 Cypress demurrage USD cents daily rate",
+          "output": "CY-17 allows $185 per day at Cypress.",
+          "details": {
+            "checkpoint": "39d186440a0e16d85422e51b3c8b5535b2607f54c9e6aad20343a9f15ca5c904",
+            "document": "d13ca4e3-9558-4497-b9bb-46713495cb4c",
+            "match": "hybrid",
+            "rerank": 0.99966,
+            "text": "CY-17 | Cypress | USD cents 18500 per day. Example contract for import demurrage in Long Beach. Last free day is inclusive. Gate-out day is chargeable. Review dates with verified service interruptions. Never add a second full charge for a previously matched day."
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.83
+            },
+            {
+              "tool": "knowledgebase_search",
+              "ms": 13.49
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 1.03
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.38
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 2.34
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.34
+            }
+          ]
+        },
+        {
+          "role": "Evidence",
+          "conversation": "d8a2a4c87e558f69cafdf56e3768c922",
+          "message": "9b96650988263a17dc9d951097e6df1f",
+          "time": "2026-12-26T14:19:28.657055Z",
+          "input": "Look up service notices and previously matched charges for YPRU 6200702.",
+          "output": "2 matching records after checking terminal, date, status and container where applicable.",
+          "details": {
+            "accepted": [
+              "YP-702-2026-12-07",
+              "YP-702-2026-12-08"
+            ],
+            "candidates": 17,
+            "handoff": "e20e31a5e0921cbc68341737e6d930a9482c478aa26c391b77bd0c08a291c582",
+            "queries": [
+              "Cypress yard pickup gates unavailable on 2026-12-07 2026-12-08",
+              "Cypress container YPRU 6200702 demurrage previously matched invoice"
+            ],
+            "rejected": [
+              "YP-701-2026-12-05",
+              "YP-701-2026-12-06",
+              "YP-701-2026-12-04"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.62
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.48
+            },
+            {
+              "tool": "memory_search",
+              "ms": 7.94
+            },
+            {
+              "tool": "memory_search",
+              "ms": 8.17
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.78
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.03
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 1.65
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.92
+            }
+          ]
+        },
+        {
+          "role": "Reconcile",
+          "conversation": "7a571f8e7e677c522df2aa85fe53a835",
+          "message": "dca0ec2ab14fe94885fcfe6ccda24563",
+          "time": "2026-12-26T14:19:28.662726Z",
+          "input": "Reconcile every line against the tariff and shared records.",
+          "output": "Review: $370 for review, $0 matched.",
+          "details": {
+            "flags": [
+              "prior"
+            ],
+            "saved": "58b994ccbdef2e5a5fb8ddbf818e1b45d2165dbf9b55f9a14c43ccaac3119b4e",
+            "writes": []
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.65
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.61
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.7
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.78
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 0.89
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.01
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "invoice": {
+        "id": "YP-714",
+        "container": "YPRU 6200714",
+        "terminal": "Birch",
+        "port": "Tacoma",
+        "contract": "BI-09",
+        "lines": [
+          {
+            "date": "2026-12-07",
+            "cents": 31000
+          },
+          {
+            "date": "2026-12-08",
+            "cents": 31000
+          },
+          {
+            "date": "2026-12-09",
+            "cents": 31000
+          }
+        ],
+        "free": "2026-12-06",
+        "gate": "2026-12-09",
+        "issued": "2026-12-11"
+      },
+      "card": {
+        "contract": "BI-09",
+        "terminal": "Birch",
+        "cents": 31000
+      },
+      "facts": [
+        {
+          "type": "closure",
+          "id": "N-19",
+          "terminal": "Birch",
+          "date": "2026-12-08",
+          "status": "verified",
+          "source": "Intake",
+          "memory": "be6c9bd0-66a6-48af-bc6d-a2786581dbef",
+          "score": 0.49641
+        }
+      ],
+      "trace": [
+        {
+          "role": "Tariff",
+          "conversation": "7c569926f584d9882345777257d82cf5",
+          "message": "9f3fa340421436755fc0fa424d0e2375",
+          "time": "2026-12-26T14:19:28.681417Z",
+          "input": "BI-09 Birch demurrage USD cents daily rate",
+          "output": "BI-09 allows $310 per day at Birch.",
+          "details": {
+            "checkpoint": "7da72589bdeb00e5351cc9d0d66ea260f9878f1dae83bab67785498d75a460c9",
+            "document": "8b5760ce-f8e5-49e4-b536-c24afbe4fb73",
+            "match": "hybrid",
+            "rerank": 0.99945,
+            "text": "BI-09 | Birch | USD cents 31000 per day. Example contract for import demurrage in Tacoma. Last free day is inclusive. Gate-out day is chargeable. Review dates with verified service interruptions. Never add a second full charge for a previously matched day."
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 1.56
+            },
+            {
+              "tool": "knowledgebase_search",
+              "ms": 13.13
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 1.05
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.76
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 3.64
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.29
+            }
+          ]
+        },
+        {
+          "role": "Evidence",
+          "conversation": "f4fe9f6ef7b42ddfb1663bbe836729c2",
+          "message": "9298cb2710cbd1abcdf395d42a9a1635",
+          "time": "2026-12-26T14:19:28.705444Z",
+          "input": "Look up service notices and previously matched charges for YPRU 6200714.",
+          "output": "1 matching records after checking terminal, date, status and container where applicable.",
+          "details": {
+            "accepted": [
+              "N-19"
+            ],
+            "candidates": 17,
+            "handoff": "636e6ad92d7d0b9a171ddc9e28af6c3d32d5046bae4dcc0ba716fb9c26b7fd99",
+            "queries": [
+              "Birch yard pickup gates unavailable on 2026-12-07 2026-12-08 2026-12-09",
+              "Birch container YPRU 6200714 demurrage previously matched invoice"
+            ],
+            "rejected": [
+              "YP-701-2026-12-05",
+              "YP-701-2026-12-06",
+              "YP-706-2026-12-12"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.66
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 1.28
+            },
+            {
+              "tool": "memory_search",
+              "ms": 7.55
+            },
+            {
+              "tool": "memory_search",
+              "ms": 7.8
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.84
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 0.89
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.15
+            }
+          ]
+        },
+        {
+          "role": "Reconcile",
+          "conversation": "4c81de98e76aede59484075f41d38cb2",
+          "message": "5c3879431fe73d64bb3657f6d0f91580",
+          "time": "2026-12-26T14:19:28.711927Z",
+          "input": "Reconcile every line against the tariff and shared records.",
+          "output": "Review: $310 for review, $620 matched.",
+          "details": {
+            "flags": [
+              "closure"
+            ],
+            "saved": "c252bd9223eccbdcbe7d2898ecb8e1fbf0e76228d3f9b4b4d00bfdf358011239",
+            "writes": []
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 1.21
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.77
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.81
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.49
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 0.95
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "invoice": {
+        "id": "YP-715",
+        "container": "YPRU 6200715",
+        "terminal": "Alder",
+        "port": "Oakland",
+        "contract": "AL-42",
+        "lines": [
+          {
+            "date": "2026-11-01",
+            "cents": 24000
+          },
+          {
+            "date": "2026-11-02",
+            "cents": 24000
+          }
+        ],
+        "free": "2026-10-31",
+        "gate": "2026-11-02",
+        "issued": "2026-12-02"
+      },
+      "card": {
+        "contract": "AL-42",
+        "terminal": "Alder",
+        "cents": 24000
+      },
+      "facts": [],
+      "trace": [
+        {
+          "role": "Tariff",
+          "conversation": "8e9719e157daf57b16ff24d9a45e151e",
+          "message": "3b820de26078f39e10d82661b33e7e74",
+          "time": "2026-12-26T14:19:28.730177Z",
+          "input": "AL-42 Alder demurrage USD cents daily rate",
+          "output": "AL-42 allows $240 per day at Alder.",
+          "details": {
+            "checkpoint": "b3c1a2842706411a03bed34a91f2548a39fa7423f2e44653aeb3c3a0a28ebb15",
+            "document": "e46f02c3-5ffb-45fe-bd2a-2d8933a0264a",
+            "match": "hybrid",
+            "rerank": 0.99963,
+            "text": "AL-42 | Alder | USD cents 24000 per day. Example contract for import demurrage in Oakland. Last free day is inclusive. Gate-out day is chargeable. Review dates with verified service interruptions. Never add a second full charge for a previously matched day."
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 2.18
+            },
+            {
+              "tool": "knowledgebase_search",
+              "ms": 12.37
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.81
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.92
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 5.28
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.93
+            }
+          ]
+        },
+        {
+          "role": "Evidence",
+          "conversation": "b6a3531bacdbeb8467422d8a23c4a940",
+          "message": "6206d433908ebccef081e59c30672248",
+          "time": "2026-12-26T14:19:28.754922Z",
+          "input": "Look up service notices and previously matched charges for YPRU 6200715.",
+          "output": "0 matching records after checking terminal, date, status and container where applicable.",
+          "details": {
+            "accepted": [],
+            "candidates": 17,
+            "handoff": "f0d4164ee46ee86b55c4e7ce55a8c322872a3a83a7d8642283a0bbc16d13ef51",
+            "queries": [
+              "Alder yard pickup gates unavailable on 2026-11-01 2026-11-02",
+              "Alder container YPRU 6200715 demurrage previously matched invoice"
+            ],
+            "rejected": [
+              "YP-701-2026-12-05",
+              "YP-701-2026-12-06",
+              "YP-706-2026-12-12"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.75
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.48
+            },
+            {
+              "tool": "memory_search",
+              "ms": 7.33
+            },
+            {
+              "tool": "memory_search",
+              "ms": 8.01
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.88
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.91
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 0.79
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.76
+            }
+          ]
+        },
+        {
+          "role": "Reconcile",
+          "conversation": "5b3b8041b62eb23aba05539421caa0ba",
+          "message": "34b4f1d6b9f842bb9f7b173548094d48",
+          "time": "2026-12-26T14:19:28.770053Z",
+          "input": "Reconcile every line against the tariff and shared records.",
+          "output": "Matched: $0 for review, $480 matched.",
+          "details": {
+            "flags": [],
+            "saved": "12af0c00df9b0ff2aafa19eb64cb2856626c6321591999a43213a48a408ca6d8",
+            "writes": [
+              "bbd83bb0-2111-44ac-89ac-7fe6b9e20dd3",
+              "3564d1c4-228e-459d-8d1c-9657754a6f57"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 1.33
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.53
+            },
+            {
+              "tool": "memory_add",
+              "ms": 4.47
+            },
+            {
+              "tool": "memory_add",
+              "ms": 4.87
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 1.07
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.11
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 1.26
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.79
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "invoice": {
+        "id": "YP-716",
+        "container": "YPRU 6200701",
+        "terminal": "Alder",
+        "port": "Oakland",
+        "contract": "AL-42",
+        "lines": [
+          {
+            "date": "2026-12-06",
+            "cents": 24000
+          },
+          {
+            "date": "2026-12-07",
+            "cents": 24000
+          },
+          {
+            "date": "2026-12-08",
+            "cents": 24000
+          }
+        ],
+        "free": "2026-12-06",
+        "gate": "2026-12-08",
+        "issued": "2026-12-10"
+      },
+      "card": {
+        "contract": "AL-42",
+        "terminal": "Alder",
+        "cents": 24000
+      },
+      "facts": [
+        {
+          "type": "closure",
+          "id": "N-14",
+          "terminal": "Alder",
+          "date": "2026-12-08",
+          "status": "verified",
+          "source": "Intake",
+          "memory": "54619715-720f-4366-b410-b9e490e70b80",
+          "score": 0.48974
+        },
+        {
+          "type": "prior",
+          "id": "YP-701-2026-12-06",
+          "terminal": "Alder",
+          "date": "2026-12-06",
+          "status": "matched",
+          "invoice": "YP-701",
+          "container": "YPRU 6200701",
+          "source": "Reconcile",
+          "memory": "be6bee7c-37a4-43f4-8f80-dfc16b29620c",
+          "score": 0.44323
+        }
+      ],
+      "trace": [
+        {
+          "role": "Tariff",
+          "conversation": "025babfb0cba717efdab631f815138d5",
+          "message": "dd58c3c9a2eb6c311c4294b5ddd0b077",
+          "time": "2026-12-26T14:19:28.788206Z",
+          "input": "AL-42 Alder demurrage USD cents daily rate",
+          "output": "AL-42 allows $240 per day at Alder.",
+          "details": {
+            "checkpoint": "b014a2bffee97848ce288399d532c2120f976265215e170ef5a764a6ffa60424",
+            "document": "e46f02c3-5ffb-45fe-bd2a-2d8933a0264a",
+            "match": "hybrid",
+            "rerank": 0.99963,
+            "text": "AL-42 | Alder | USD cents 24000 per day. Example contract for import demurrage in Oakland. Last free day is inclusive. Gate-out day is chargeable. Review dates with verified service interruptions. Never add a second full charge for a previously matched day."
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.49
+            },
+            {
+              "tool": "knowledgebase_search",
+              "ms": 13.49
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.96
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.99
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 4.37
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.09
+            }
+          ]
+        },
+        {
+          "role": "Evidence",
+          "conversation": "c5f2062423d10f88045b65ede3940255",
+          "message": "00b37e077fbee45c284c154fc78f8df2",
+          "time": "2026-12-26T14:19:28.813537Z",
+          "input": "Look up service notices and previously matched charges for YPRU 6200701.",
+          "output": "2 matching records after checking terminal, date, status and container where applicable.",
+          "details": {
+            "accepted": [
+              "N-14",
+              "YP-701-2026-12-06"
+            ],
+            "candidates": 19,
+            "handoff": "d8649f3fabfe478aafab4b99cbc024971b6bbbefc39ebaea7fd9d0eee3fec9bc",
+            "queries": [
+              "Alder yard pickup gates unavailable on 2026-12-06 2026-12-07 2026-12-08",
+              "Alder container YPRU 6200701 demurrage previously matched invoice"
+            ],
+            "rejected": [
+              "YP-715-2026-11-01",
+              "YP-715-2026-11-02",
+              "YP-706-2026-12-10"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.96
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.8
+            },
+            {
+              "tool": "memory_search",
+              "ms": 8.4
+            },
+            {
+              "tool": "memory_search",
+              "ms": 7.88
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.79
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.76
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 0.95
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.82
+            }
+          ]
+        },
+        {
+          "role": "Reconcile",
+          "conversation": "8b3bb3cc5a395664df1a51ecbdfd6e2b",
+          "message": "fe92038f70da5a283d70126eed5a1698",
+          "time": "2026-12-26T14:19:28.81947Z",
+          "input": "Reconcile every line against the tariff and shared records.",
+          "output": "Review: $480 for review, $240 matched.",
+          "details": {
+            "flags": [
+              "free",
+              "prior",
+              "closure"
+            ],
+            "saved": "9bdd0fa45dd253508e0f90bc275e9c6e825fd2207d21ca831af7b4e3145005ec",
+            "writes": []
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 1.57
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.74
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.76
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.01
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 0.86
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.83
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "invoice": {
+        "id": "YP-717",
+        "container": "YPRU 6200717",
+        "terminal": "Cypress",
+        "port": "Long Beach",
+        "contract": "CY-17",
+        "lines": [
+          {
+            "date": "2026-12-09",
+            "cents": 21500
+          },
+          {
+            "date": "2026-12-10",
+            "cents": 21500
+          },
+          {
+            "date": "2026-12-11",
+            "cents": 21500
+          }
+        ],
+        "free": "2026-12-08",
+        "gate": "2026-12-11",
+        "issued": "2026-12-13"
+      },
+      "card": {
+        "contract": "CY-17",
+        "terminal": "Cypress",
+        "cents": 18500
+      },
+      "facts": [
+        {
+          "type": "closure",
+          "id": "N-15",
+          "terminal": "Cypress",
+          "date": "2026-12-10",
+          "status": "verified",
+          "source": "Intake",
+          "memory": "69b1d6c2-2ae1-458a-9027-12fdc87404d2",
+          "score": 0.52541
+        }
+      ],
+      "trace": [
+        {
+          "role": "Tariff",
+          "conversation": "34fa54513d09ed712c0ba0f628f7b681",
+          "message": "90d507c54feb012f6cd7c92e99f28d3c",
+          "time": "2026-12-26T14:19:28.835869Z",
+          "input": "CY-17 Cypress demurrage USD cents daily rate",
+          "output": "CY-17 allows $185 per day at Cypress.",
+          "details": {
+            "checkpoint": "fbb04eceae40328b5d3e147db47cebca600064ea50d5226b93312910487e0515",
+            "document": "d13ca4e3-9558-4497-b9bb-46713495cb4c",
+            "match": "hybrid",
+            "rerank": 0.99966,
+            "text": "CY-17 | Cypress | USD cents 18500 per day. Example contract for import demurrage in Long Beach. Last free day is inclusive. Gate-out day is chargeable. Review dates with verified service interruptions. Never add a second full charge for a previously matched day."
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.75
+            },
+            {
+              "tool": "knowledgebase_search",
+              "ms": 11.85
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.98
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.84
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 4.23
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.87
+            }
+          ]
+        },
+        {
+          "role": "Evidence",
+          "conversation": "20f2f32e03e0af2ee2f5615a2ebe14d6",
+          "message": "a2748dc8be4aef36cf8c8e0752067994",
+          "time": "2026-12-26T14:19:28.859442Z",
+          "input": "Look up service notices and previously matched charges for YPRU 6200717.",
+          "output": "1 matching records after checking terminal, date, status and container where applicable.",
+          "details": {
+            "accepted": [
+              "N-15"
+            ],
+            "candidates": 19,
+            "handoff": "e586ab0c91f264a34fa8578df17c3182bc714f45698c82afc9a35ed966bdb26e",
+            "queries": [
+              "Cypress yard pickup gates unavailable on 2026-12-09 2026-12-10 2026-12-11",
+              "Cypress container YPRU 6200717 demurrage previously matched invoice"
+            ],
+            "rejected": [
+              "YP-701-2026-12-05",
+              "YP-701-2026-12-06",
+              "YP-715-2026-11-01"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.51
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.43
+            },
+            {
+              "tool": "memory_search",
+              "ms": 7.02
+            },
+            {
+              "tool": "memory_search",
+              "ms": 8.23
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 1.29
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.14
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 1.22
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.09
+            }
+          ]
+        },
+        {
+          "role": "Reconcile",
+          "conversation": "bef26d0c0efd1d3f907a51b9d58c5847",
+          "message": "57327ce8a6f862e583228a215b2add9b",
+          "time": "2026-12-26T14:19:28.865311Z",
+          "input": "Reconcile every line against the tariff and shared records.",
+          "output": "Review: $275 for review, $370 matched.",
+          "details": {
+            "flags": [
+              "rate",
+              "closure"
+            ],
+            "saved": "573883533731b64de269de8e2eda0cd661bd313cbb5fbdda1bd601aace33893b",
+            "writes": []
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.84
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.58
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.8
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.82
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 1.44
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "invoice": {
+        "id": "YP-718",
+        "container": "YPRU 6200718",
+        "terminal": "Birch",
+        "port": "Tacoma",
+        "contract": "BI-09",
+        "lines": [
+          {
+            "date": "2026-12-16",
+            "cents": 31000
+          },
+          {
+            "date": "2026-12-17",
+            "cents": 31000
+          },
+          {
+            "date": "2026-12-18",
+            "cents": 31000
+          },
+          {
+            "date": "2026-12-19",
+            "cents": 31000
+          }
+        ],
+        "free": "2026-12-15",
+        "gate": "2026-12-19",
+        "issued": "2026-12-21"
+      },
+      "card": {
+        "contract": "BI-09",
+        "terminal": "Birch",
+        "cents": 31000
+      },
+      "facts": [],
+      "trace": [
+        {
+          "role": "Tariff",
+          "conversation": "d09c3a0aa6ecc4b9d5c5c304aed142d7",
+          "message": "45dfec42661eb9ed87e65642da58cd56",
+          "time": "2026-12-26T14:19:28.884238Z",
+          "input": "BI-09 Birch demurrage USD cents daily rate",
+          "output": "BI-09 allows $310 per day at Birch.",
+          "details": {
+            "checkpoint": "179a099c3e6e34b2b48bdb90870fd82b5b39130dffa35f0c2fbdffe61401253d",
+            "document": "8b5760ce-f8e5-49e4-b536-c24afbe4fb73",
+            "match": "hybrid",
+            "rerank": 0.99945,
+            "text": "BI-09 | Birch | USD cents 31000 per day. Example contract for import demurrage in Tacoma. Last free day is inclusive. Gate-out day is chargeable. Review dates with verified service interruptions. Never add a second full charge for a previously matched day."
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 0.56
+            },
+            {
+              "tool": "knowledgebase_search",
+              "ms": 14.12
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.99
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.95
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 4.27
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 0.88
+            }
+          ]
+        },
+        {
+          "role": "Evidence",
+          "conversation": "b30fe5583022c70c375980d653dbeba0",
+          "message": "4584c8fec5be720ecf73d051975c6ce5",
+          "time": "2026-12-26T14:19:28.909954Z",
+          "input": "Look up service notices and previously matched charges for YPRU 6200718.",
+          "output": "0 matching records after checking terminal, date, status and container where applicable.",
+          "details": {
+            "accepted": [],
+            "candidates": 19,
+            "handoff": "90f72235bf9db99a78778d4e827c7a41cdb342e136615bf0ec6783e41c8a78ce",
+            "queries": [
+              "Birch yard pickup gates unavailable on 2026-12-16 2026-12-17 2026-12-18 2026-12-19",
+              "Birch container YPRU 6200718 demurrage previously matched invoice"
+            ],
+            "rejected": [
+              "YP-701-2026-12-05",
+              "YP-715-2026-11-01",
+              "YP-715-2026-11-02"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 1.2
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.68
+            },
+            {
+              "tool": "memory_search",
+              "ms": 8.52
+            },
+            {
+              "tool": "memory_search",
+              "ms": 8.14
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 0.83
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 0.99
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 0.78
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.02
+            }
+          ]
+        },
+        {
+          "role": "Reconcile",
+          "conversation": "25f4156b756a3aa64aba0bfba660e4db",
+          "message": "89cc7165ea8bdff09de7df552b74d6c1",
+          "time": "2026-12-26T14:19:28.934202Z",
+          "input": "Reconcile every line against the tariff and shared records.",
+          "output": "Matched: $0 for review, $1,240 matched.",
+          "details": {
+            "flags": [],
+            "saved": "b2edf1280db44184771a921be55358664bbf75ca0a3dc7bfb86541b1e34d0078",
+            "writes": [
+              "fe6559b7-8c67-46f1-9dbf-60469aa27ae6",
+              "866d09c3-e522-40df-a9df-79811f3f1505",
+              "3dd4479a-57a0-4c86-b73c-9dec788f6a8d",
+              "b1458fd1-af88-4900-9d65-a2dffa68ded8"
+            ]
+          },
+          "ops": [
+            {
+              "tool": "conversation_create",
+              "ms": 1.17
+            },
+            {
+              "tool": "artifact_get",
+              "ms": 0.61
+            },
+            {
+              "tool": "memory_add",
+              "ms": 4.5
+            },
+            {
+              "tool": "memory_add",
+              "ms": 4.18
+            },
+            {
+              "tool": "memory_add",
+              "ms": 4.43
+            },
+            {
+              "tool": "memory_add",
+              "ms": 4.74
+            },
+            {
+              "tool": "artifact_put",
+              "ms": 1.52
+            },
+            {
+              "tool": "conversation_add_message",
+              "ms": 1.08
+            },
+            {
+              "tool": "conversation_get",
+              "ms": 0.87
+            },
+            {
+              "tool": "REST thread readback",
+              "ms": 1.19
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
