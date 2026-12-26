@@ -181,3 +181,29 @@ export function csv(records) {
     ].join("\r\n") + "\r\n"
   );
 }
+
+export const sources = {
+  none: "Neither source",
+  prior: "Prior matches only",
+  closure: "Notices only",
+  both: "Both sources",
+};
+export function bySource({ invoice, card, facts }, scope, dates = {}) {
+  if (!Object.hasOwn(sources, scope)) throw Error("Unknown source");
+  const included = facts.filter((f) => scope === "both" || f.type === scope);
+  return decide(invoice, card, included, {
+    gate: dates.gate,
+    free: dates.free,
+  });
+}
+export function impact(records, dates) {
+  const totals = Object.fromEntries(
+    Object.keys(sources).map((scope) => [
+      scope,
+      sum(records.map((r) => bySource(r, scope, dates).held)),
+    ]),
+  );
+  // Two facts on a single charge cannot both take credit for the whole line.
+  const overlap = totals.prior + totals.closure - totals.none - totals.both;
+  return { ...totals, overlap };
+}

@@ -1,6 +1,6 @@
 import { trail } from "./trail.mjs";
 import { verifyBatch } from "./proof.mjs";
-import { decide, report, csv, usd, date, labels, explain } from "./model.mjs";
+import { decide, report, csv, usd, date, labels, explain, sources, bySource, impact } from "./model.mjs";
 const $ = (id) => document.getElementById(id),
   main = $("main"),
   mobile = matchMedia("(max-width:820px)"),
@@ -33,6 +33,7 @@ let data,
   panel = 0,
   picked = 0,
   memory = true,
+  scope = "both",
   mode = "invoice",
   edit = {},
   resumed = false,
@@ -91,6 +92,7 @@ function select(x, reset = true) {
   panel = 0;
   edit = {};
   memory = true;
+  scope = "both";
   resumed = false;
   const a = base(x);
   picked = Math.max(
@@ -108,9 +110,9 @@ function select(x, reset = true) {
     ?.scrollIntoView({ block: "nearest" });
   say(`${x.invoice.id}, ${a.status}`);
 }
+const selected = () => memory ? scope : "none";
 const view = () =>
-  decide(active.invoice, active.card, active.facts, {
-    memory,
+  bySource(active, selected(), {
     ...edit,
     ...(resumed ? { gate: active.resume.receipt } : {}),
   });
@@ -146,10 +148,18 @@ function writer(f) {
   const w = proof.writers.get(f.memory);
   return `<code>Memory ${f.memory}</code><code>Written by ${w.invoice || w.role} · message ${w.message}</code>`;
 }
+function compareSources(a) {
+  const held = impact([active], a);
+  return `<div class="source-compare"><h3>What changes the hold?</h3>
+    <p>Try one source at a time with these dates. Amounts show the full hold.</p>
+    <div class="source-options" role="group" aria-label="Records in this replay">${Object.entries(sources).map(([key, label]) =>
+      btn("source:" + key, `<span>${label}</span><strong>${usd(held[key])}</strong>`, "", `aria-pressed="${key === selected()}"`)).join("")}</div>
+    ${held.overlap ? `<p>Both sources flag the same ${usd(held.overlap)}. It counts once.</p>` : !a.gate ? "<p>The missing receipt already holds every day. Apply it under Charges to see what remains.</p>" : ""}</div>`;
+}
 function evidence(a) {
   const x = active,
     i = x.invoice;
-  return `<section class="detail"><h2>Source records</h2><div class="entries"><div class="entry"><h3>Invoice ${i.id} · ${i.container}</h3><p>Issued ${date(i.issued)}, ${a.lag} days after the last billed date. Last free day: ${date(a.free)}. Pickup: ${a.gate ? date(a.gate) : "receipt missing"}.</p><span class="muted">${Object.keys(edit).length ? "Includes local date edits." : resumed ? "Includes the R-712 receipt." : "Original invoice dates."}</span></div><div class="entry"><h3>Tariff · ${i.contract}</h3><p>${x.trace[0].details.text}</p><code>Knowledge document ${x.trace[0].details.document}</code></div>${x.facts.map((f) => `<div class="entry"><div class="flex"><h3>${f.type === "prior" ? "Prior match · " + f.invoice : "Terminal notice · " + f.id}</h3><small>${memory ? "Included" : "Excluded in replay"}</small></div><p>${date(f.date)} · ${f.terminal} · ${f.type === "prior" ? f.container + " already matched." : "No pickup windows available."}</p><p class="muted">${f.source} agent · ${f.status} · similarity ${f.score ?? "unavailable"}</p>${writer(f)}${f.type === "prior" ? btn("jump:" + f.invoice, "Open " + f.invoice, "textbtn") : ""}</div>`).join("") || "<p>No matching shared records. Unrelated retrievals were excluded.</p>"}</div><h3>What this checks</h3><p>Direct import demurrage only. The 30-day check uses the final billed date as a proxy for the last charge incurred. A closure triggers review, not automatic dismissal. No test of payer identity or full invoice compliance.</p><a href="https://www.ecfr.gov/current/title-46/chapter-IV/subchapter-B/part-541/subpart-A/section-541.7" target="_blank" rel="noopener">46 CFR 541.7</a> · <a href="https://www.ecfr.gov/current/title-46/chapter-IV/subchapter-B/part-541/subpart-A/section-541.6" target="_blank" rel="noopener">Invoice fields</a></section>`;
+  return `<section class="detail"><h2>Source records</h2>${compareSources(a)}<div class="entries"><div class="entry"><h3>Invoice ${i.id} · ${i.container}</h3><p>Issued ${date(i.issued)}, ${a.lag} days after the last billed date. Last free day: ${date(a.free)}. Pickup: ${a.gate ? date(a.gate) : "receipt missing"}.</p><span class="muted">${Object.keys(edit).length ? "Includes local date edits." : resumed ? "Includes the R-712 receipt." : "Original invoice dates."}</span></div><div class="entry"><h3>Tariff · ${i.contract}</h3><p>${x.trace[0].details.text}</p><code>Knowledge document ${x.trace[0].details.document}</code></div>${x.facts.map((f) => `<div class="entry"><div class="flex"><h3>${f.type === "prior" ? "Prior match · " + f.invoice : "Terminal notice · " + f.id}</h3><small>${selected() === "both" || selected() === f.type ? "Included" : "Excluded in replay"}</small></div><p>${date(f.date)} · ${f.terminal} · ${f.type === "prior" ? f.container + " already matched." : "No pickup windows available."}</p><p class="muted">${f.source} agent · ${f.status} · similarity ${f.score ?? "unavailable"}</p>${writer(f)}${f.type === "prior" ? btn("jump:" + f.invoice, "Open " + f.invoice, "textbtn") : ""}</div>`).join("") || "<p>No matching shared records. Unrelated retrievals were excluded.</p>"}</div><h3>What this checks</h3><p>Direct import demurrage only. The 30-day check uses the final billed date as a proxy for the last charge incurred. A closure triggers review, not automatic dismissal. No test of payer identity or full invoice compliance.</p><a href="https://www.ecfr.gov/current/title-46/chapter-IV/subchapter-B/part-541/subpart-A/section-541.7" target="_blank" rel="noopener">46 CFR 541.7</a> · <a href="https://www.ecfr.gov/current/title-46/chapter-IV/subchapter-B/part-541/subpart-A/section-541.6" target="_blank" rel="noopener">Invoice fields</a></section>`;
 }
 function traces(ts, expand = true) {
   return ts
@@ -161,7 +171,7 @@ function traces(ts, expand = true) {
 }
 function trace(a) {
   const t = trail(active, resumed);
-  const scenario = !memory || Object.keys(edit).length > 0;
+  const scenario = selected() !== "both" || Object.keys(edit).length > 0;
   const rows = t.rows.map(r => `<li><strong>${r.day}</strong><span>${escape(r.why)}</span><strong>${usd(r.held)}</strong></li>`).join("");
   return `<section class="detail"><h2>${t.title}</h2>
     ${scenario ? `<p class="comparison"><strong>Local scenario: ${usd(a.held)} to review.</strong> The saved decision below still has ${usd(t.held)} in review. This scenario made no new Meko calls.</p>` : ""}
@@ -179,7 +189,7 @@ function render() {
     a = view(),
     original = base(x),
     isEdit = Object.keys(edit).length,
-    local = isEdit || !memory,
+    local = isEdit || selected() !== "both",
     simulated = local || resumed;
   const removed = decide(i, x.card, x.facts, {
       free: a.free,
@@ -196,13 +206,13 @@ function render() {
   $("batch").setAttribute("aria-pressed", mode === "report");
   if (mode === "report") return batch();
   main.innerHTML = `<article class="page"><div class="crumb">${btn("mobile", "Queue", "mobile")}<span class="mono">${i.id}</span>${pill(a.status)}<span class="spacer"></span>${simulated ? btn("reset", "Reset") : btn("batch", "All 18 invoices")}</div><h1>${i.port} · ${i.terminal} terminal</h1><p class="subline">${i.container} &nbsp; / &nbsp; Import demurrage &nbsp; / &nbsp; ${date(i.issued)}, 2026</p><div class="tally">${money("Billed", a.billed)}${money("Matched", a.matched, "green")}${money("To review", a.held, a.held ? "red" : "")}</div>
- <div class="summary"><div class="flex"><div><h2>${isEdit ? "Date scenario" : !memory ? "Without shared records" : resumed ? "Receipt restored" : a.status === "Pending" ? "Waiting for pickup evidence" : a.status === "Matched" ? "All charges match" : `${a.rows.filter((r) => r.why.length).length} of ${a.rows.length} lines flagged`}</h2><p>${reason(a)}</p></div>${btn("memory", "<i></i> Shared memory", "switch", `role="switch" aria-checked="${memory}"`)}</div><div class="note">${delta ? `<strong>${usd(delta)} more to review with memory.</strong> Without it: ${usd(removed.held)} for review.` : `Shared records don’t change the review amount for these dates.`}${local ? ` Local scenario. Original hold: ${usd(original.held)}.` : resumed ? ` Original hold: ${usd(original.held)}.` : ""}</div></div>
+ <div class="summary"><div class="flex"><div><h2>${isEdit ? "Date scenario" : !memory ? "Without shared records" : scope !== "both" ? sources[scope] : resumed ? "Receipt restored" : a.status === "Pending" ? "Waiting for pickup evidence" : a.status === "Matched" ? "All charges match" : `${a.rows.filter((r) => r.why.length).length} of ${a.rows.length} lines flagged`}</h2><p>${reason(a)}</p></div>${btn("memory", "<i></i> Shared memory", "switch", `role="switch" aria-checked="${memory}"`)}</div><div class="note">${memory && scope !== "both" ? `<strong>${sources[scope]}: ${usd(a.held)} to review.</strong> With both: ${usd(added.held)}. Without either: ${usd(removed.held)}.` : delta ? `<strong>${usd(delta)} more to review with memory.</strong> Without it: ${usd(removed.held)} for review.` : `Shared records don’t change the review amount for these dates.`}${local ? ` Local scenario. Original hold: ${usd(original.held)}.` : resumed ? ` Original hold: ${usd(original.held)}.` : ""}</div></div>
  <div class="tabs" role="group" aria-label="Invoice views">${tabs.map((t, n) => btn("panel:" + n, t, "", `aria-pressed="${panel === n}"`)).join("")}</div>${[charges, evidence, trace][panel](a)}<p class="caption">Synthetic invoices · ${local ? "Local scenario" : resumed ? "Recorded Meko receipt" : "Recorded Meko run"} · No payment or dispute is sent.</p></article>`;
   document.title = `${i.id} | Yardproof`;
 }
 function batch() {
-  const s = report(items);
-  main.innerHTML = `<article class="page"><div class="crumb">December 2026 · Synthetic batch</div><div class="flex"><h1>18 import invoices</h1><div class="actions">${btn("csv", "Download audit CSV", "primary")}${btn("print", "Print report")}</div></div><div class="tally">${money("Billed", s.billed)}${money("Matched", s.matched, "green")}${money("To review", s.held, "red")}</div><div class="summary"><h2>${usd(s.extra)} in additional charges flagged</h2><p>Shared memory changed ${s.changed} of ${s.summary.length} review amounts. Without prior matches and terminal notices, the same checks flagged ${usd(s.held - s.extra)}. These are simulated charges, not savings.</p><div class="note">This report always uses the original records, including the pending receipt.</div></div><table><thead><tr><th>Invoice</th><th>Billed</th><th>Without memory</th><th>To review</th><th>Difference</th><th>Reason</th></tr></thead><tbody>${s.summary.map((r) => `<tr><td>${btn("jump:" + r.id, r.id, "textbtn")}</td><td>${usd(r.billed)}</td><td>${usd(r.withoutMemory)}</td><td>${usd(r.held)}</td><td class="${r.extra ? "red" : ""}">${r.extra ? "+" + usd(r.extra) : "0"}</td><td>${r.flags || "Matched"}</td></tr>`).join("")}</tbody></table><h2>Checks on the recorded run</h2><p class="integrity">${proof.artifacts} Meko artifacts matched the replay, including the original decisions, restored receipt and audit. Every shared record used here links to an earlier write. These checks compare files from the same run.</p><div class="entries">${traces(data.log)}</div><a href="data/batch.json" download>Download recorded traces</a></article>`;
+  const s = report(items), effects = impact(items);
+  main.innerHTML = `<article class="page"><div class="crumb">December 2026 · Synthetic batch</div><div class="flex"><h1>18 import invoices</h1><div class="actions">${btn("csv", "Download audit CSV", "primary")}${btn("print", "Print report")}</div></div><div class="tally">${money("Billed", s.billed)}${money("Matched", s.matched, "green")}${money("To review", s.held, "red")}</div><div class="summary"><h2>${usd(s.extra)} in additional charges flagged</h2><p>Shared memory changed ${s.changed} of ${s.summary.length} review amounts. Without prior matches and terminal notices, the same checks flagged ${usd(s.held - s.extra)}. These are simulated charges, not savings.</p><div class="note">Prior matches alone add ${usd(effects.prior - effects.none)}. Terminal notices alone add ${usd(effects.closure - effects.none)}.${effects.overlap ? ` Shared flags overlap by ${usd(effects.overlap)}.` : ""} The report keeps the original dates, including the pending receipt.</div></div><table><thead><tr><th>Invoice</th><th>Billed</th><th>Without memory</th><th>To review</th><th>Difference</th><th>Reason</th></tr></thead><tbody>${s.summary.map((r) => `<tr><td>${btn("jump:" + r.id, r.id, "textbtn")}</td><td>${usd(r.billed)}</td><td>${usd(r.withoutMemory)}</td><td>${usd(r.held)}</td><td class="${r.extra ? "red" : ""}">${r.extra ? "+" + usd(r.extra) : "0"}</td><td>${r.flags || "Matched"}</td></tr>`).join("")}</tbody></table><h2>Checks on the recorded run</h2><p class="integrity">${proof.artifacts} Meko artifacts matched the replay, including the original decisions, restored receipt and audit. Every shared record used here links to an earlier write. These checks compare files from the same run.</p><div class="entries">${traces(data.log)}</div><a href="data/batch.json" download>Download recorded traces</a></article>`;
   document.title = "Batch report | Yardproof";
 }
 function modal(title, html) {
@@ -257,8 +267,14 @@ function action(name) {
     case "day":
       picked = Number(arg);
       break;
+    case "source":
+      memory = arg !== "none";
+      scope = memory ? arg : "both";
+      picked = Math.max(0, view().rows.findIndex((row) => row.held));
+      break;
     case "memory":
       memory = !memory;
+      scope = "both";
       break;
     case "reset":
       return select(active);
@@ -266,6 +282,7 @@ function action(name) {
       resumed = !resumed;
       edit = {};
       memory = true;
+      scope = "both";
       panel = 0;
       picked = resumed ? 1 : 0;
       break;
@@ -293,7 +310,7 @@ function action(name) {
           {
             source: "Yardproof synthetic batch",
             record: active,
-            replay: { memory, edit, resumed, result: view() },
+            replay: { memory, sources: selected(), edit, resumed, result: view() },
           },
           null,
           2,
