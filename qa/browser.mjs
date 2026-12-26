@@ -11,7 +11,7 @@ const csv = await fs.readFile(
   new URL("../web/data/audit.csv", import.meta.url),
   "utf8",
 );
-const ignore = new Set();
+
 try {
   for (const [width, height] of [
     [1366, 720],
@@ -63,12 +63,17 @@ try {
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
         .analyze();
       for (const v of a.violations)
-        if (!ignore.has(v.id))
-          violations.add(
-            [v.id, v.nodes[0].target, v.nodes[0].failureSummary].join(" "),
-          );
+        violations.add(
+          [v.id, v.nodes[0].target, v.nodes[0].failureSummary].join(" "),
+        );
     };
     await p.goto(url);
+    if (
+      new URL(url).hostname === "rawcdn.githack.com" &&
+      (await p.getByRole("button", { name: "Open the page" }).count())
+    ) {
+      await p.getByRole("button", { name: "Open the page" }).click();
+    }
     await p.waitForSelector(".daystrip");
     await check("landing");
     assert.match(await txt(), /\$480 more/);

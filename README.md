@@ -1,5 +1,7 @@
 # Yardproof
 
+[Interactive review](https://rawcdn.githack.com/rishabhcli/yardproof/ceb741e42c958a3d0d01c8c1a6b218ecb7c0df6d/web/index.html) (first visit: Open the page) · [73-second walkthrough](https://cdn.jsdelivr.net/gh/rishabhcli/yardproof@ceb741e42c958a3d0d01c8c1a6b218ecb7c0df6d/web/demo.mp4) · [Presentation](docs/Yardproof.pptx) · [CSV](web/data/audit.csv)
+
 An Oakland terminal billed five days at $240 a day. The dates fit the pickup window and the rate matches the contract. A second invoice already covers December 6. The terminal had no pickup windows on December 8. Yardproof puts $480 in review and shows the source of each flag.
 
 This is a synthetic freight desk for ContextCon, challenge 7, Show Your Work. The public app replays a real local Meko run. The data, contracts and terminal names are fictional. No bills are paid or disputes sent.
