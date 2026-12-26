@@ -88,6 +88,8 @@ try {
     await act("panel:1");
     await check("evidence");
     assert.match(await txt(), /YP-701/);
+    assert.match(await txt(), /Written by YP-701 · message/);
+    assert.match(await txt(), /Written by Intake · message/);
     await act("panel:2");
     await check("trace");
     assert.match(await txt(), /knowledgebase_search/);
@@ -124,6 +126,7 @@ try {
     assert.equal(await p.locator("tbody tr").count(), 18);
     assert.match(await txt(), /\$2,080/);
     await check("batch");
+    assert.match(await txt(), /56 Meko artifacts matched/);
     await axe("batch");
     const [audit] = await Promise.all([p.waitForEvent("download"), act("csv")]);
     assert.equal(await fs.readFile(await audit.path(), "utf8"), csv);
@@ -147,6 +150,24 @@ try {
       `${width}x${height}: review, memory, receipt, trace, export, keyboard and resize passed`,
     );
     await ctx.close();
+  }
+  if (new URL(url).hostname === "127.0.0.1") {
+    const bad = await browser.newPage();
+    await bad.route("**/data/batch.json", async (route) => {
+      const response = await route.fetch();
+      const json = await response.json();
+      json.records[3].trace[1].details.handoff = "different";
+      await route.fulfill({ response, json });
+    });
+    await bad.goto(url);
+    await bad.getByRole("alert").waitFor({ timeout: 5000 });
+    assert.match(
+      await bad.locator("main").innerText(),
+      /could not be verified/,
+    );
+    assert.equal(await bad.locator(".ticket, .tally").count(), 0);
+    await bad.close();
+    console.log("Changed handoff blocked before display");
   }
   console.log("WCAG A/AA automated scan:", [...violations]);
   assert.equal(violations.size, 0);

@@ -1,3 +1,4 @@
+import { verifyBatch } from "./proof.mjs";
 import { decide, report, csv, usd, date, labels, explain } from "./model.mjs";
 const $ = (id) => document.getElementById(id),
   main = $("main"),
@@ -25,6 +26,7 @@ const money = (name, n, cl = "") =>
 const base = (x) => decide(x.invoice, x.card, x.facts);
 const tabs = ["Charges", "Evidence", "Agent trace"];
 let data,
+  proof,
   items,
   active,
   panel = 0,
@@ -139,10 +141,14 @@ function charges(a) {
     i = active.invoice;
   return `<div class="flex"><h3>Daily charges</h3><span class="muted">${i.contract} · ${usd(active.card.cents)}/day</span></div><div class="daystrip">${a.rows.map((l, n) => btn("day:" + n, `<span>${date(l.date)}</span><strong>${usd(l.cents)}</strong><small>${labels[l.why[0]] || "Matched"}</small>`, l.why.length ? "flag" : "", `aria-pressed="${picked === n}"`)).join("")}</div><div class="reason ${r.why.length ? "flag" : ""}"><div class="flex"><strong>${date(r.date)} · ${r.why.map((k) => labels[k]).join(" + ") || "Matched"}</strong><span class="muted">${usd(r.held)} to review</span></div><p>${explain(r, i, active.card)}</p>${r.evidence.map((f) => btn("panel:1", `View ${f.type === "prior" ? f.invoice : f.id}`, "textbtn")).join(" ")} </div><div class="actions">${btn("edit", "Test different dates")}${btn("save", "Export decision")}${active.resume ? btn("resume", resumed ? "Original record" : "Apply receipt R-712", "primary") : ""}</div>`;
 }
+function writer(f) {
+  const w = proof.writers.get(f.memory);
+  return `<code>Memory ${f.memory}</code><code>Written by ${w.invoice || w.role} · message ${w.message}</code>`;
+}
 function evidence(a) {
   const x = active,
     i = x.invoice;
-  return `<section class="detail"><h2>Source records</h2><div class="entries"><div class="entry"><h3>Invoice ${i.id} · ${i.container}</h3><p>Issued ${date(i.issued)}, ${a.lag} days after the last billed date. Last free day: ${date(a.free)}. Pickup: ${a.gate ? date(a.gate) : "receipt missing"}.</p><span class="muted">${Object.keys(edit).length ? "Includes local date edits." : resumed ? "Includes the R-712 receipt." : "Original invoice dates."}</span></div><div class="entry"><h3>Tariff · ${i.contract}</h3><p>${x.trace[0].details.text}</p><code>Knowledge document ${x.trace[0].details.document}</code></div>${x.facts.map((f) => `<div class="entry"><div class="flex"><h3>${f.type === "prior" ? "Prior match · " + f.invoice : "Terminal notice · " + f.id}</h3><small>${memory ? "Included" : "Excluded in replay"}</small></div><p>${date(f.date)} · ${f.terminal} · ${f.type === "prior" ? f.container + " already matched." : "No pickup windows available."}</p><p class="muted">${f.source} agent · ${f.status} · similarity ${f.score ?? "unavailable"}</p>${f.type === "prior" ? btn("jump:" + f.invoice, "Open " + f.invoice, "textbtn") : ""}</div>`).join("") || "<p>No matching shared records. Unrelated retrievals were excluded.</p>"}</div><h3>What this checks</h3><p>Direct import demurrage only. The 30-day check uses the final billed date as a proxy for the last charge incurred. A closure triggers review, not automatic dismissal. No test of payer identity or full invoice compliance.</p><a href="https://www.ecfr.gov/current/title-46/chapter-IV/subchapter-B/part-541/subpart-A/section-541.7" target="_blank" rel="noopener">46 CFR 541.7</a> · <a href="https://www.ecfr.gov/current/title-46/chapter-IV/subchapter-B/part-541/subpart-A/section-541.6" target="_blank" rel="noopener">Invoice fields</a></section>`;
+  return `<section class="detail"><h2>Source records</h2><div class="entries"><div class="entry"><h3>Invoice ${i.id} · ${i.container}</h3><p>Issued ${date(i.issued)}, ${a.lag} days after the last billed date. Last free day: ${date(a.free)}. Pickup: ${a.gate ? date(a.gate) : "receipt missing"}.</p><span class="muted">${Object.keys(edit).length ? "Includes local date edits." : resumed ? "Includes the R-712 receipt." : "Original invoice dates."}</span></div><div class="entry"><h3>Tariff · ${i.contract}</h3><p>${x.trace[0].details.text}</p><code>Knowledge document ${x.trace[0].details.document}</code></div>${x.facts.map((f) => `<div class="entry"><div class="flex"><h3>${f.type === "prior" ? "Prior match · " + f.invoice : "Terminal notice · " + f.id}</h3><small>${memory ? "Included" : "Excluded in replay"}</small></div><p>${date(f.date)} · ${f.terminal} · ${f.type === "prior" ? f.container + " already matched." : "No pickup windows available."}</p><p class="muted">${f.source} agent · ${f.status} · similarity ${f.score ?? "unavailable"}</p>${writer(f)}${f.type === "prior" ? btn("jump:" + f.invoice, "Open " + f.invoice, "textbtn") : ""}</div>`).join("") || "<p>No matching shared records. Unrelated retrievals were excluded.</p>"}</div><h3>What this checks</h3><p>Direct import demurrage only. The 30-day check uses the final billed date as a proxy for the last charge incurred. A closure triggers review, not automatic dismissal. No test of payer identity or full invoice compliance.</p><a href="https://www.ecfr.gov/current/title-46/chapter-IV/subchapter-B/part-541/subpart-A/section-541.7" target="_blank" rel="noopener">46 CFR 541.7</a> · <a href="https://www.ecfr.gov/current/title-46/chapter-IV/subchapter-B/part-541/subpart-A/section-541.6" target="_blank" rel="noopener">Invoice fields</a></section>`;
 }
 function traces(ts) {
   return ts
@@ -183,7 +189,7 @@ function render() {
 }
 function batch() {
   const s = report(items);
-  main.innerHTML = `<article class="page"><div class="crumb">December 2026 · Synthetic batch</div><div class="flex"><h1>18 import invoices</h1><div class="actions">${btn("csv", "Download audit CSV", "primary")}${btn("print", "Print report")}</div></div><div class="tally">${money("Billed", s.billed)}${money("Matched", s.matched, "green")}${money("To review", s.held, "red")}</div><div class="summary"><h2>${usd(s.extra)} in additional charges flagged</h2><p>Shared memory changed ${s.changed} of ${s.summary.length} review amounts. Without prior matches and terminal notices, the same checks flagged ${usd(s.held - s.extra)}. These are simulated charges, not savings.</p><div class="note">This report always uses the original records, including the pending receipt.</div></div><table><thead><tr><th>Invoice</th><th>Billed</th><th>Without memory</th><th>To review</th><th>Difference</th><th>Reason</th></tr></thead><tbody>${s.summary.map((r) => `<tr><td>${btn("jump:" + r.id, r.id, "textbtn")}</td><td>${usd(r.billed)}</td><td>${usd(r.withoutMemory)}</td><td>${usd(r.held)}</td><td class="${r.extra ? "red" : ""}">${r.extra ? "+" + usd(r.extra) : "0"}</td><td>${r.flags || "Matched"}</td></tr>`).join("")}</tbody></table><div class="entries">${traces(data.log)}</div><a href="data/batch.json" download>Download recorded traces</a></article>`;
+  main.innerHTML = `<article class="page"><div class="crumb">December 2026 · Synthetic batch</div><div class="flex"><h1>18 import invoices</h1><div class="actions">${btn("csv", "Download audit CSV", "primary")}${btn("print", "Print report")}</div></div><div class="tally">${money("Billed", s.billed)}${money("Matched", s.matched, "green")}${money("To review", s.held, "red")}</div><div class="summary"><h2>${usd(s.extra)} in additional charges flagged</h2><p>Shared memory changed ${s.changed} of ${s.summary.length} review amounts. Without prior matches and terminal notices, the same checks flagged ${usd(s.held - s.extra)}. These are simulated charges, not savings.</p><div class="note">This report always uses the original records, including the pending receipt.</div></div><table><thead><tr><th>Invoice</th><th>Billed</th><th>Without memory</th><th>To review</th><th>Difference</th><th>Reason</th></tr></thead><tbody>${s.summary.map((r) => `<tr><td>${btn("jump:" + r.id, r.id, "textbtn")}</td><td>${usd(r.billed)}</td><td>${usd(r.withoutMemory)}</td><td>${usd(r.held)}</td><td class="${r.extra ? "red" : ""}">${r.extra ? "+" + usd(r.extra) : "0"}</td><td>${r.flags || "Matched"}</td></tr>`).join("")}</tbody></table><h2>Checks on the recorded run</h2><p class="integrity">${proof.artifacts} Meko artifacts matched the replay, including the original decisions, restored receipt and audit. Every shared record used here links to an earlier write. These checks compare files from the same run.</p><div class="entries">${traces(data.log)}</div><a href="data/batch.json" download>Download recorded traces</a></article>`;
   document.title = "Batch report | Yardproof";
 }
 function modal(title, html) {
@@ -296,6 +302,12 @@ async function init() {
   const res = await fetch("data/batch.json");
   if (!res.ok) throw Error("Could not load decisions");
   data = await res.json();
+  try {
+    proof = await verifyBatch(data);
+  } catch {
+    main.innerHTML = '<p role="alert">The saved run could not be verified. No decisions were loaded. Retry over HTTPS or open a fresh offline copy.</p>';
+    return;
+  }
   items = data.records;
   const hash = location.hash.slice(1);
   select(
