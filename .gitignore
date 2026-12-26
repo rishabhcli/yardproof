@@ -4,3 +4,5 @@ node_modules/
 .netlify/
 .tmp/
 playwright-report/
+
+/Yardproof-offline.html

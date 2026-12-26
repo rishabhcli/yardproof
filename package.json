@@ -10,7 +10,8 @@
     "test": "node --test",
     "generate": "node engine/run.mjs",
     "start": "node engine/serve.mjs",
-    "qa": "node qa/browser.mjs"
+    "qa": "node qa/browser.mjs",
+    "offline": "node engine/offline.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

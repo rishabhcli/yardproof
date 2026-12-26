@@ -1,6 +1,6 @@
 # Yardproof
 
-[Interactive review](https://rawcdn.githack.com/rishabhcli/yardproof/ceb741e42c958a3d0d01c8c1a6b218ecb7c0df6d/web/index.html) (first visit: Open the page) · [73-second walkthrough](https://cdn.jsdelivr.net/gh/rishabhcli/yardproof@ceb741e42c958a3d0d01c8c1a6b218ecb7c0df6d/web/demo.mp4) · [Presentation](docs/Yardproof.pptx) · [CSV](web/data/audit.csv)
+[Interactive review](https://rawcdn.githack.com/rishabhcli/yardproof/e13df3878f2e79f4891b0df4ac6df10924ff3d7f/web/index.html) (first visit: Open the page) · [Original 73-second walkthrough](https://cdn.jsdelivr.net/gh/rishabhcli/yardproof@ceb741e42c958a3d0d01c8c1a6b218ecb7c0df6d/web/demo.mp4) · [Presentation](docs/Yardproof.pptx) · [CSV](web/data/audit.csv)
 
 An Oakland terminal billed five days at $240 a day. The dates fit the pickup window and the rate matches the contract. A second invoice already covers December 6. The terminal had no pickup windows on December 8. Yardproof puts $480 in review and shows the source of each flag.
 
@@ -9,8 +9,8 @@ This is a synthetic freight desk for ContextCon, challenge 7, Show Your Work. Th
 ## Try it
 
 1. Open YP-704. Switch off shared memory. The review amount drops from $480 to $0. Switch it back on and select December 8 to inspect notice N-14.
-2. Under Evidence, open the older invoice YP-701. Under Agent trace, expand a turn to see its recorded message ID, tool calls, timing and handoff.
-3. Open YP-712. There is no pickup receipt, so all $720 wait. Apply receipt R-712. The original hold stays in the trace and $240 remains in review. Date edits are local scenarios.
+2. Under Evidence, compare prior matches alone with notices alone. Each leaves $240 to review on a different day. [Agent trace](https://rawcdn.githack.com/rishabhcli/yardproof/e13df3878f2e79f4891b0df4ac6df10924ff3d7f/web/index.html#YP-704?view=trace&line=1) shows the two days together. Expand a turn for the message ID and timings.
+3. Open YP-712. There is no pickup receipt, so all $720 wait. Apply receipt R-712. The original hold stays in the trace and $240 remains in review. Date edits are local scenarios. Copy the address or export the decision to reopen the same dates, receipt and evidence.
 4. Download the batch CSV. The last column links each invoice to the decision message. The report always uses the original batch, even after a replay.
 
 ## Run it locally
@@ -22,7 +22,9 @@ npm test
 npm start
 ```
 
-Open http://127.0.0.1:4173. To run browser checks, leave that server running and use a second shell:
+For a self-contained file, run `npm run offline` and open `Yardproof-offline.html`. Its links use the same URL fragments. No local file paths appear in the decision download.
+
+For the server version, open http://127.0.0.1:4173. To run browser checks, leave that server running and use a second shell:
 
 ```sh
 npm ci
@@ -57,9 +59,15 @@ Intake indexes three rate cards and writes six dated notices to shared memory. F
 
 Every turn saves its input, result and evidence references with `conversation_add_message`. The generator confirms the stored message through MCP and the local REST conversation thread. The browser shows those records and the measured operation durations. The agents use Meko's local retrieval models and deterministic decision rules. There is no generative model in the pricing path. AI coding tools were used for implementation, testing and documentation.
 
+## Checking the replay
+
+Before showing any invoice, the app rebuilds the 54 tariff, evidence and decision files, the receipt result and the batch report. It compares their exact JSON bytes against the 56 SHA-256 values from Meko. Each accepted memory ID also has to match an earlier write. A prior charge must come from the recorded container, date and terminal. A mismatch stops the replay. This checks consistency within a captured run. Someone with write access could replace the files and their hashes together.
+
+The trace lists up to three rejected IDs per invoice as examples. The candidate count covers the complete pair of searches. The recording shows the original interface, before the separate source controls and shareable links.
+
 ## What changed
 
-The 18 invoices total $13,735. The same contract and date checks flag $2,480 with shared records removed and $4,560 with them included. Seven amounts change. This comparison removes both terminal notices and previous matches, keeping all other inputs fixed. It measures the value of those records in a designed example. It cannot establish savings or show that semantic search beats an indexed table.
+The 18 invoices total $13,735. The same contract and date checks flag $2,480 with shared records removed and $4,560 with them included. Seven amounts change. Prior matches alone add $610. Notices alone add $1,470. If both flag the same charge, the combined total counts it once. This comparison removes both terminal notices and previous matches, keeping all other inputs fixed. It measures the value of those records in a designed example. It cannot establish savings or show that semantic search beats an indexed table.
 
 ## Boundaries
 
