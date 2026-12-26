@@ -11,5 +11,9 @@
     "generate": "node engine/run.mjs",
     "start": "node engine/serve.mjs",
     "qa": "node qa/browser.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright": "1.66.1"
   }
 }

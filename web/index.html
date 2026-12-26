@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#112e2b" />
+    <meta
+      name="description"
+      content="Review synthetic container charges one day at a time. Replay the evidence behind each decision."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'"
+    />
+    <title>Yardproof | Freight review</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img alt="" width="30" height="30" src="mark.svg" />Yardproof
+      </div>
+      <nav aria-label="Workspace">
+        <button id="queue" aria-pressed="true">Invoices</button
+        ><button id="batch" aria-pressed="false">Batch report</button>
+      </nav>
+      <button id="about" aria-label="Demo data">
+        Demo data
+        <b aria-hidden="true"
+          ><svg width="10" height="11" viewBox="0 0 10 11" fill="currentColor">
+            <circle cx="5" cy="2" r="1.1" />
+            <path d="M4 4h2v6H4z" /></svg
+        ></b>
+      </button>
+    </header>
+    <div id="workspace">
+      <aside aria-label="Invoice queue">
+        <div class="tools">
+          <div class="flex">
+            <h2>Review queue</h2>
+            <span class="muted" id="count" aria-live="polite"></span>
+          </div>
+          <div class="search">
+            <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="8" cy="8" r="6" />
+              <path d="m13 13 5 5" /></svg
+            ><input
+              type="search"
+              id="filter"
+              autocomplete="off"
+              aria-label="Find an invoice"
+              placeholder="Invoice, port or container"
+            /><kbd>/</kbd>
+          </div>
+          <select aria-label="Filter by status" id="status">
+            <option value="">All statuses</option>
+            <option>Review</option>
+            <option>Matched</option>
+            <option>Pending</option>
+          </select>
+        </div>
+        <div id="list"></div>
+      </aside>
+      <main id="main" tabindex="-1">
+        <p role="status">Opening the invoice records…</p>
+      </main>
+    </div>
+    <dialog id="dialog" aria-labelledby="heading">
+      <div class="flex">
+        <h2 id="heading"></h2>
+        <button id="close" aria-label="Close dialog">Close</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div aria-live="polite" class="sr" id="announce"></div>
+  </body>
+</html>

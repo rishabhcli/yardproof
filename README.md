@@ -1,0 +1,66 @@
+# Yardproof
+
+An Oakland terminal billed five days at $240 a day. The dates fit the pickup window and the rate matches the contract. A second invoice already covers December 6. The terminal had no pickup windows on December 8. Yardproof puts $480 in review and shows the source of each flag.
+
+This is a synthetic freight desk for ContextCon, challenge 7, Show Your Work. The public app replays a real local Meko run. The data, contracts and terminal names are fictional. No bills are paid or disputes sent.
+
+## Try it
+
+1. Open YP-704. Switch off shared memory. The review amount drops from $480 to $0. Switch it back on and select December 8 to inspect notice N-14.
+2. Under Evidence, open the older invoice YP-701. Under Agent trace, expand a turn to see its recorded message ID, tool calls, timing and handoff.
+3. Open YP-712. There is no pickup receipt, so all $720 wait. Apply receipt R-712. The original hold stays in the trace and $240 remains in review. Date edits are local scenarios.
+4. Download the batch CSV. The last column links each invoice to the decision message. The report always uses the original batch, even after a replay.
+
+## Run it locally
+
+Node 22 or newer. The app and the numerical tests have no third-party runtime dependencies.
+
+```sh
+npm test
+npm start
+```
+
+Open http://127.0.0.1:4173. To run browser checks, leave that server running and use a second shell:
+
+```sh
+npm ci
+npx playwright install chromium
+npm run qa
+```
+
+The tests cover four viewport sizes, keyboard navigation, date changes, a missing receipt, downloads and automated accessibility checks. `PW_EXE` can point to an existing Chromium executable.
+
+## Rebuild the evidence with Meko
+
+The bundled data came from [open-source Meko](https://github.com/yugabyte/meko/releases/tag/meko-v1.20261215.0) 1.20261215.0 on macOS arm64. Use a dedicated local data directory, with `meko` on PATH. The generator reads the local server credential from the CLI in memory. It never sends it to the browser. No cloud account or paid API is used.
+
+```sh
+export MEKO_HOME="$(mktemp -d)"
+export MEKO_PORT=17846
+meko start --data-dir "$MEKO_HOME" --port "$MEKO_PORT"
+npm run generate
+npm test
+meko stop
+```
+
+The generator creates a new datapack per run. IDs, retrieval scores and timings vary. It writes `web/data/batch.json` and `web/data/audit.csv` after checking the results against the 18 expected amounts in `engine/fixtures.mjs`. These expected amounts are test labels. The decision function never sees them. `npm start` serves only `web/`. The API is loopback only. Keep the local data directory if you want to inspect the original conversations later.
+
+## How a decision travels
+
+Intake indexes three rate cards and writes six dated notices to shared memory. For each invoice:
+
+* Tariff searches Meko knowledge, requires an exact contract and terminal, and saves the parsed rate and invoice as a JSON artifact.
+* Evidence retrieves that artifact and searches memory for service notices and older matched charges. A similar sentence is a candidate. An exact day, terminal and verified status are mandatory. Prior matches must also refer to the same container on another invoice.
+* Reconcile reads the evidence artifact, checks the lines in cents and writes clean matches back to memory. That is how the first invoice changes the fourth one. A separate resume turn restores YP-712 from its result artifact and applies the receipt.
+
+Every turn saves its input, result and evidence references with `conversation_add_message`. The generator confirms the stored message through MCP and the local REST conversation thread. The browser shows those records and the measured operation durations. The agents use Meko's local retrieval models and deterministic decision rules. There is no generative model in the pricing path. AI coding tools were used for implementation, testing and documentation.
+
+## What changed
+
+The 18 invoices total $13,735. The same contract and date checks flag $2,480 with shared records removed and $4,560 with them included. Seven amounts change. This comparison removes both terminal notices and previous matches, keeping all other inputs fixed. It measures the value of those records in a designed example. It cannot establish savings or show that semantic search beats an indexed table.
+
+## Boundaries
+
+This is a review queue for direct import demurrage. The fictional contracts include the pickup day and exempt the last free day. A service closure needs human review. A rate overage flags only the difference unless another issue already flags the full day. Missing receipts pause the entire invoice. Matching is sequential: an unresolved invoice never teaches the next agent that a charge cleared.
+
+The demo uses the final billed date as a proxy for last incurred date. The 30-day rule here models only [46 CFR 541.7(a)](https://www.ecfr.gov/current/title-46/chapter-IV/subchapter-B/part-541/subpart-A/section-541.7). The rule has a different clock for intermediaries. The input fields draw on [46 CFR 541.6](https://www.ecfr.gov/current/title-46/chapter-IV/subchapter-B/part-541/subpart-A/section-541.6). This is a partial screen, not a compliance ruling or authorization to pay. The [FMC closure decision](https://www.fmc.gov/articles/u-s-court-of-appeals-upholds-fmc-decision-that-detention-fees-must-promote-freight-fluidity) was case-specific.
