@@ -1,3 +1,4 @@
+import { trail } from "./trail.mjs";
 import { verifyBatch } from "./proof.mjs";
 import { decide, report, csv, usd, date, labels, explain } from "./model.mjs";
 const $ = (id) => document.getElementById(id),
@@ -150,16 +151,27 @@ function evidence(a) {
     i = x.invoice;
   return `<section class="detail"><h2>Source records</h2><div class="entries"><div class="entry"><h3>Invoice ${i.id} · ${i.container}</h3><p>Issued ${date(i.issued)}, ${a.lag} days after the last billed date. Last free day: ${date(a.free)}. Pickup: ${a.gate ? date(a.gate) : "receipt missing"}.</p><span class="muted">${Object.keys(edit).length ? "Includes local date edits." : resumed ? "Includes the R-712 receipt." : "Original invoice dates."}</span></div><div class="entry"><h3>Tariff · ${i.contract}</h3><p>${x.trace[0].details.text}</p><code>Knowledge document ${x.trace[0].details.document}</code></div>${x.facts.map((f) => `<div class="entry"><div class="flex"><h3>${f.type === "prior" ? "Prior match · " + f.invoice : "Terminal notice · " + f.id}</h3><small>${memory ? "Included" : "Excluded in replay"}</small></div><p>${date(f.date)} · ${f.terminal} · ${f.type === "prior" ? f.container + " already matched." : "No pickup windows available."}</p><p class="muted">${f.source} agent · ${f.status} · similarity ${f.score ?? "unavailable"}</p>${writer(f)}${f.type === "prior" ? btn("jump:" + f.invoice, "Open " + f.invoice, "textbtn") : ""}</div>`).join("") || "<p>No matching shared records. Unrelated retrievals were excluded.</p>"}</div><h3>What this checks</h3><p>Direct import demurrage only. The 30-day check uses the final billed date as a proxy for the last charge incurred. A closure triggers review, not automatic dismissal. No test of payer identity or full invoice compliance.</p><a href="https://www.ecfr.gov/current/title-46/chapter-IV/subchapter-B/part-541/subpart-A/section-541.7" target="_blank" rel="noopener">46 CFR 541.7</a> · <a href="https://www.ecfr.gov/current/title-46/chapter-IV/subchapter-B/part-541/subpart-A/section-541.6" target="_blank" rel="noopener">Invoice fields</a></section>`;
 }
-function traces(ts) {
+function traces(ts, expand = true) {
   return ts
     .map(
       (t, j) =>
-        `<details class="entry" ${j === 0 ? "open" : ""}><summary>${String(j + 1).padStart(2, "0")} &nbsp; ${t.role} <span class="muted"> · ${t.ops.length} operations · ${t.ops.reduce((s, o) => s + o.ms, 0).toFixed(1)} ms</span></summary><p>${escape(t.input)}</p><p><strong>${escape(t.output)}</strong></p><code>Message ${t.message}</code><code>${t.time}</code><ul>${t.ops.map((o) => `<li>${o.tool} · ${o.ms} ms</li>`).join("")}</ul><pre>${escape(JSON.stringify(t.details, null, 2))}</pre></details>`,
+        `<details class="entry" ${expand && j === 0 ? "open" : ""}><summary>${String(j + 1).padStart(2, "0")} &nbsp; ${t.role} <span class="muted"> · ${t.ops.length} operations · ${t.ops.reduce((s, o) => s + o.ms, 0).toFixed(1)} ms</span></summary><p>${escape(t.input)}</p><p><strong>${escape(t.output)}</strong></p><code>Message ${t.message}</code><code>${t.time}</code><ul>${t.ops.map((o) => `<li>${o.tool} · ${o.ms} ms</li>`).join("")}</ul><pre>${escape(JSON.stringify(t.details, null, 2))}</pre></details>`,
     )
     .join("");
 }
-function trace() {
-  return `<section class="detail"><h2>Meko decision trail</h2><p>Recorded from a local run. Each agent read back its message. Durations cover measured tool calls, including verification. The browser replays these records without a live model.</p><div class="entries">${traces([...active.trace, ...(resumed ? active.resume.trace : [])])}</div>${btn("save", "Export decision")}${active.resume ? btn("resume", resumed ? "Original record" : "Apply receipt R-712", "primary") : ""}</section>`;
+function trace(a) {
+  const t = trail(active, resumed);
+  const scenario = !memory || Object.keys(edit).length > 0;
+  const rows = t.rows.map(r => `<li><strong>${r.day}</strong><span>${escape(r.why)}</span><strong>${usd(r.held)}</strong></li>`).join("");
+  return `<section class="detail"><h2>${t.title}</h2>
+    ${scenario ? `<p class="comparison"><strong>Local scenario: ${usd(a.held)} to review.</strong> The saved decision below still has ${usd(t.held)} in review. This scenario made no new Meko calls.</p>` : ""}
+    <p>${t.before ? escape(t.before) + " " : ""}${escape(t.tariff)} ${escape(t.retrieval)}</p>
+    ${rows ? `<ul class="breakdown">${rows}</ul>` : "<p>All billed dates fit the contract and pickup window. No exception applied.</p>"}
+    <p class="recorded-total"><strong>${t.total} to review</strong> · ${usd(t.matched)} matched</p>
+    <div class="actions">${btn("save", "Export decision")}${active.resume ? btn("resume", resumed ? "Original record" : "Apply receipt R-712", "primary") : ""}</div>
+    <h3 class="turns">Recorded agent calls</h3>
+    <p class="muted">The replay matched the saved tariff, evidence and decision files. Timings include readback. Pricing used rules without a generative model. Rejected IDs are a sample.</p>
+    <div class="entries">${traces([...active.trace, ...(resumed ? active.resume.trace : [])], false)}</div></section>`;
 }
 function render() {
   const x = active,
@@ -167,7 +179,8 @@ function render() {
     a = view(),
     original = base(x),
     isEdit = Object.keys(edit).length,
-    simulated = isEdit || !memory || resumed;
+    local = isEdit || !memory,
+    simulated = local || resumed;
   const removed = decide(i, x.card, x.facts, {
       free: a.free,
       gate: a.gate,
@@ -183,8 +196,8 @@ function render() {
   $("batch").setAttribute("aria-pressed", mode === "report");
   if (mode === "report") return batch();
   main.innerHTML = `<article class="page"><div class="crumb">${btn("mobile", "Queue", "mobile")}<span class="mono">${i.id}</span>${pill(a.status)}<span class="spacer"></span>${simulated ? btn("reset", "Reset") : btn("batch", "All 18 invoices")}</div><h1>${i.port} · ${i.terminal} terminal</h1><p class="subline">${i.container} &nbsp; / &nbsp; Import demurrage &nbsp; / &nbsp; ${date(i.issued)}, 2026</p><div class="tally">${money("Billed", a.billed)}${money("Matched", a.matched, "green")}${money("To review", a.held, a.held ? "red" : "")}</div>
- <div class="summary"><div class="flex"><div><h2>${resumed ? "Receipt restored" : isEdit ? "Date scenario" : !memory ? "Without shared records" : a.status === "Pending" ? "Waiting for pickup evidence" : a.status === "Matched" ? "All charges match" : `${a.rows.filter((r) => r.why.length).length} of ${a.rows.length} lines flagged`}</h2><p>${reason(a)}</p></div>${btn("memory", "<i></i> Shared memory", "switch", `role="switch" aria-checked="${memory}"`)}</div><div class="note">${delta ? `<strong>${usd(delta)} more to review with memory.</strong> Without it: ${usd(removed.held)} for review.` : `Shared records don’t change the review amount for these dates.`}${resumed ? ` Original hold: ${usd(original.held)}.` : ""}</div></div>
- <div class="tabs" role="group" aria-label="Invoice views">${tabs.map((t, n) => btn("panel:" + n, t, "", `aria-pressed="${panel === n}"`)).join("")}</div>${[charges, evidence, trace][panel](a)}<p class="caption">Synthetic invoices · ${simulated ? "Scenario replay" : "Recorded Meko run"} · No payment or dispute is sent.</p></article>`;
+ <div class="summary"><div class="flex"><div><h2>${isEdit ? "Date scenario" : !memory ? "Without shared records" : resumed ? "Receipt restored" : a.status === "Pending" ? "Waiting for pickup evidence" : a.status === "Matched" ? "All charges match" : `${a.rows.filter((r) => r.why.length).length} of ${a.rows.length} lines flagged`}</h2><p>${reason(a)}</p></div>${btn("memory", "<i></i> Shared memory", "switch", `role="switch" aria-checked="${memory}"`)}</div><div class="note">${delta ? `<strong>${usd(delta)} more to review with memory.</strong> Without it: ${usd(removed.held)} for review.` : `Shared records don’t change the review amount for these dates.`}${local ? ` Local scenario. Original hold: ${usd(original.held)}.` : resumed ? ` Original hold: ${usd(original.held)}.` : ""}</div></div>
+ <div class="tabs" role="group" aria-label="Invoice views">${tabs.map((t, n) => btn("panel:" + n, t, "", `aria-pressed="${panel === n}"`)).join("")}</div>${[charges, evidence, trace][panel](a)}<p class="caption">Synthetic invoices · ${local ? "Local scenario" : resumed ? "Recorded Meko receipt" : "Recorded Meko run"} · No payment or dispute is sent.</p></article>`;
   document.title = `${i.id} | Yardproof`;
 }
 function batch() {
@@ -296,6 +309,7 @@ function action(name) {
   }
   render();
   main.querySelector(`[data-act="${focus}"]`)?.focus({ preventScroll: true });
+  if (what === "panel" && mobile.matches) main.querySelector(".tabs").scrollIntoView({ block: "start" });
   say(`${i.id}: ${usd(view().held)} to review.`);
 }
 async function init() {

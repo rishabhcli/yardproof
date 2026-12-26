@@ -92,6 +92,14 @@ try {
     assert.match(await txt(), /Written by Intake · message/);
     await act("panel:2");
     await check("trace");
+    assert.match(await txt(), /\$240 \+ \$240 = \$480 to review/);
+    assert.match(await txt(), /YP-701/);
+    assert.match(await txt(), /N-14/);
+    await act("memory");
+    assert.match(await txt(), /Local scenario: \$0 to review/);
+    assert.match(await txt(), /still has \$480 in review/);
+    await act("memory");
+    await p.locator("summary").first().click();
     assert.match(await txt(), /knowledgebase_search/);
     await p.locator("summary").nth(1).click();
     assert.match(await txt(), /memory_search/);
@@ -116,6 +124,11 @@ try {
     await act("resume");
     assert.equal(await p.locator(".tally strong").last().innerText(), "$240");
     await check("resume");
+    await act("panel:2");
+    assert.match(await txt(), /Recorded after receipt R-712/);
+    assert.match(await txt(), /missing receipt held \$720/);
+    assert.equal(await p.locator(".breakdown li").count(), 1);
+    await check("receipt trace");
     const [d] = await Promise.all([p.waitForEvent("download"), act("save")]);
     const record = JSON.parse(await fs.readFile(await d.path(), "utf8"));
     assert.equal(record.replay.result.held, 24000);
